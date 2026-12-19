@@ -188,51 +188,49 @@
 /* Diagonal clip reveal route transition */
 @keyframes diagonal-clip-reveal {
   0% {
-    clip-path: polygon(0 0, 12% 0, 0 18%);
-    opacity: 0.7;
+    clip-path: polygon(0 0, 0 0, 0 0);
+    opacity: 0.85;
   }
   100% {
-    clip-path: polygon(0 0, 240% 0, 0 240%);
+    clip-path: polygon(0 0, 250% 0, 0 250%);
     opacity: 1;
   }
 }
 
 @keyframes diagonal-slash-wipe {
   0% {
-    transform: translate(-120%, -120%) rotate(-32deg);
+    transform: translate(-115%, -115%) rotate(-32deg);
     opacity: 1;
   }
-  65% {
-    opacity: 0.95;
+  55% {
+    opacity: 1;
   }
   100% {
-    transform: translate(120%, 120%) rotate(-32deg);
+    transform: translate(115%, 115%) rotate(-32deg);
     opacity: 0;
   }
 }
 
 .page-diagonal-reveal {
-  animation: diagonal-clip-reveal 0.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: diagonal-clip-reveal 1s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  will-change: clip-path, opacity;
 }
 
 .diagonal-slash-overlay {
   position: fixed;
-  inset: -60vh -60vw;
+  inset: -70vh -70vw;
   z-index: 60;
   pointer-events: none;
+  will-change: transform, opacity;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    transparent 38%,
-    #111317 38%,
-    #111317 42%,
-    #1ea7e1 42%,
-    #1ea7e1 52%,
-    #111317 52%,
-    #111317 55%,
-    transparent 55%
+    transparent 36%,
+    #0a0b0d 36%,
+    #0a0b0d 62%,
+    transparent 62%
   );
-  animation: diagonal-slash-wipe 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: diagonal-slash-wipe 1.05s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
