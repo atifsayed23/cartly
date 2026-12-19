@@ -13,7 +13,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { PriceBreakdown } from '../components/PriceBreakdown.jsx';
 import { useCart } from '../context/cartContext.js';
 import { formatINR } from '../utils/pricing.js';
-import { getVariantImageStyle } from '../utils/variantVisuals.js';
+import { getVariantImage } from '../utils/variantVisuals.js';
 
 function formatOrderDateTime(isoString) {
   const date = new Date(isoString);
@@ -292,9 +292,8 @@ export function SuccessPage() {
               {latestOrder.items.map((item) => (
                 <li key={item.key} className="flex items-center gap-3.5 py-3.5 first:pt-0 last:pb-0">
                   <img
-                    src={item.image}
+                    src={getVariantImage(item.productId, item.variant, item.image)}
                     alt={`${item.brand} ${item.name} in ${item.variant}`}
-                    style={getVariantImageStyle(item.productId, item.variant)}
                     className="h-16 w-14 shrink-0 border border-[#111317] bg-[#e8e0d2] object-cover"
                   />
                   <div className="min-w-0 flex-1">

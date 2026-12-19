@@ -2,7 +2,7 @@ import { Check, Plus, Star } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatINR, getDiscountPercent } from '../utils/pricing.js';
-import { getVariantImageStyle, getVariantVisual } from '../utils/variantVisuals.js';
+import { getVariantImage, getVariantVisual } from '../utils/variantVisuals.js';
 
 export function ProductCard({ product, onAddToBag }) {
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
@@ -11,7 +11,7 @@ export function ProductCard({ product, onAddToBag }) {
 
   const discountPercent = getDiscountPercent(product.mrp, product.price);
   const activeVisual = getVariantVisual(product.id, selectedVariant);
-  const imageStyle = getVariantImageStyle(product.id, selectedVariant);
+  const displayImage = getVariantImage(product.id, selectedVariant, product.image);
 
   useEffect(() => {
     return () => {
@@ -34,11 +34,10 @@ export function ProductCard({ product, onAddToBag }) {
         className="relative block aspect-square w-full overflow-hidden border-b-2 border-[#111317] bg-[#e8e0d2]"
       >
         <img
-          src={product.image}
+          src={displayImage}
           alt={`${product.brand} ${product.name} in ${selectedVariant}`}
           loading="lazy"
-          style={imageStyle}
-          className="h-full w-full object-cover transition-[transform,filter] duration-300 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         {product.badge && (
           <span className="absolute top-2.5 left-2.5 bg-[#111317] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white">

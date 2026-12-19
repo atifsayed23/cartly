@@ -24,7 +24,7 @@ import {
 import { PRODUCTS } from '../data/products.js';
 import { getEstimatedDeliveryDate } from '../utils/bagHelpers.js';
 import { formatINR, FREE_DELIVERY_THRESHOLD, getDiscountPercent } from '../utils/pricing.js';
-import { getVariantImageStyle, getVariantVisual } from '../utils/variantVisuals.js';
+import { getVariantImage, getVariantVisual } from '../utils/variantVisuals.js';
 
 function formatDeliveryDate(isoString) {
   const date = new Date(isoString);
@@ -110,7 +110,7 @@ function ProductDetailContent({ product }) {
 
   const discountPercent = getDiscountPercent(product.mrp, product.price);
   const activeVisual = getVariantVisual(product.id, selectedVariant);
-  const imageStyle = getVariantImageStyle(product.id, selectedVariant);
+  const displayImage = getVariantImage(product.id, selectedVariant, product.image);
   const highlights = HIGHLIGHTS_BY_PRODUCT[product.id] ?? [];
   const reviews = REVIEWS_BY_PRODUCT[product.id] ?? [];
   const sizeChart = SIZE_CHARTS[product.category];
@@ -180,10 +180,9 @@ function ProductDetailContent({ product }) {
         <div className="space-y-4 lg:sticky lg:top-24">
           <div className="relative aspect-square w-full overflow-hidden border-2 border-[#111317] bg-[#fbf7f0] shadow-[6px_6px_0px_#1ea7e1]">
             <img
-              src={product.image}
+              src={displayImage}
               alt={`${product.brand} ${product.name} in ${selectedVariant}`}
-              style={imageStyle}
-              className="h-full w-full object-cover transition-[filter] duration-300"
+              className="h-full w-full object-cover"
             />
             {product.badge && (
               <span className="absolute top-3 left-3 bg-[#111317] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
@@ -772,7 +771,7 @@ function ProductDetailContent({ product }) {
                 className="group flex items-center gap-4 border-2 border-[#111317] bg-[#fbf7f0] p-3 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1ea7e1]"
               >
                 <img
-                  src={rel.image}
+                  src={getVariantImage(rel.id, rel.variants[0], rel.image)}
                   alt={`${rel.brand} ${rel.name}`}
                   className="h-24 w-24 shrink-0 border border-[#111317] object-cover"
                 />
