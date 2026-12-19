@@ -2,6 +2,7 @@ import { Minus, Plus, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { MAX_ITEM_QUANTITY } from '../utils/bagHelpers.js';
 import { formatINR, getDiscountPercent } from '../utils/pricing.js';
+import { getVariantImageStyle } from '../utils/variantVisuals.js';
 
 export function BagItemCard({
   item,
@@ -25,8 +26,9 @@ export function BagItemCard({
       >
         <img
           src={item.image}
-          alt={`${item.brand} ${item.name}`}
-          className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+          alt={`${item.brand} ${item.name} in ${item.variant}`}
+          style={getVariantImageStyle(item.productId, item.variant)}
+          className="h-full w-full object-cover transition-[transform,filter] duration-300 hover:scale-105"
         />
         {discountPercent > 0 && (
           <span className="absolute right-0 bottom-0 bg-[#1ea7e1] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#111317]">

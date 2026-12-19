@@ -24,6 +24,7 @@ import {
 import { PRODUCTS } from '../data/products.js';
 import { getEstimatedDeliveryDate } from '../utils/bagHelpers.js';
 import { formatINR, FREE_DELIVERY_THRESHOLD, getDiscountPercent } from '../utils/pricing.js';
+import { getVariantImageStyle, getVariantVisual } from '../utils/variantVisuals.js';
 
 function formatDeliveryDate(isoString) {
   const date = new Date(isoString);
@@ -108,6 +109,8 @@ function ProductDetailContent({ product }) {
   }
 
   const discountPercent = getDiscountPercent(product.mrp, product.price);
+  const activeVisual = getVariantVisual(product.id, selectedVariant);
+  const imageStyle = getVariantImageStyle(product.id, selectedVariant);
   const highlights = HIGHLIGHTS_BY_PRODUCT[product.id] ?? [];
   const reviews = REVIEWS_BY_PRODUCT[product.id] ?? [];
   const sizeChart = SIZE_CHARTS[product.category];
@@ -178,8 +181,9 @@ function ProductDetailContent({ product }) {
           <div className="relative aspect-square w-full overflow-hidden border-2 border-[#111317] bg-[#fbf7f0] shadow-[6px_6px_0px_#1ea7e1]">
             <img
               src={product.image}
-              alt={`${product.brand} ${product.name}`}
-              className="h-full w-full object-cover"
+              alt={`${product.brand} ${product.name} in ${selectedVariant}`}
+              style={imageStyle}
+              className="h-full w-full object-cover transition-[filter] duration-300"
             />
             {product.badge && (
               <span className="absolute top-3 left-3 bg-[#111317] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
@@ -189,6 +193,16 @@ function ProductDetailContent({ product }) {
             {discountPercent > 0 && (
               <span className="absolute right-0 bottom-0 bg-[#1ea7e1] px-3.5 py-1.5 font-mono text-sm font-bold text-[#111317]">
                 −{discountPercent}% OFF
+              </span>
+            )}
+            {activeVisual && (
+              <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 border-2 border-[#111317] bg-[#fbf7f0]/95 px-2.5 py-1 font-mono text-xs font-bold text-[#111317]">
+                <span
+                  className="h-3 w-3 rounded-full border border-[#111317]/60"
+                  style={{ backgroundColor: activeVisual.swatch }}
+                  aria-hidden="true"
+                />
+                {selectedVariant}
               </span>
             )}
           </div>
@@ -288,19 +302,27 @@ function ProductDetailContent({ product }) {
                 {product.variants.map((variant) => {
                   const isSelected = variant === selectedVariant;
                   const isRecommended = isSizedCategory && variant === suggestedSize;
+                  const visual = getVariantVisual(product.id, variant);
                   return (
                     <button
                       key={variant}
                       type="button"
                       onClick={() => setSelectedVariant(variant)}
                       aria-pressed={isSelected}
-                      className={`relative min-h-11 min-w-14 cursor-pointer border-2 px-4 text-sm font-bold transition-colors ${
+                      className={`relative inline-flex min-h-11 min-w-14 cursor-pointer items-center justify-center gap-2 border-2 px-4 text-sm font-bold transition-colors ${
                         isSelected
                           ? 'border-[#111317] bg-[#1ea7e1] text-[#111317]'
                           : 'border-neutral-300 bg-[#fbf7f0] text-[#111317] hover:border-[#111317]'
                       }`}
                     >
-                      {variant}
+                      {visual && (
+                        <span
+                          className="h-3 w-3 shrink-0 rounded-full border border-[#111317]/60"
+                          style={{ backgroundColor: visual.swatch }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{variant}</span>
                       {isRecommended && !isSelected && (
                         <span
                           className="absolute -top-1.5 -right-1.5 h-3 w-3 rounded-full border border-[#111317] bg-[#1ea7e1]"

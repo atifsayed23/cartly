@@ -23,6 +23,7 @@ import {
   validateUpi,
 } from '../utils/paymentValidation.js';
 import { formatINR } from '../utils/pricing.js';
+import { getVariantImageStyle } from '../utils/variantVisuals.js';
 
 export function CheckoutPage() {
   const navigate = useNavigate();
@@ -228,7 +229,8 @@ export function CheckoutPage() {
                 <li key={item.key} className="flex items-center gap-3 text-xs">
                   <img
                     src={item.image}
-                    alt={`${item.brand} ${item.name}`}
+                    alt={`${item.brand} ${item.name} in ${item.variant}`}
+                    style={getVariantImageStyle(item.productId, item.variant)}
                     className="h-12 w-10 shrink-0 border border-neutral-200 bg-[#e8e0d2] object-cover"
                   />
                   <div className="min-w-0 flex-1">
@@ -331,7 +333,8 @@ export function CheckoutPage() {
                 <li key={item.key} className="flex items-center gap-3 text-sm">
                   <img
                     src={item.image}
-                    alt={`${item.brand} ${item.name}`}
+                    alt={`${item.brand} ${item.name} in ${item.variant}`}
+                    style={getVariantImageStyle(item.productId, item.variant)}
                     className="h-14 w-12 shrink-0 border border-neutral-200 bg-[#e8e0d2] object-cover"
                   />
                   <div className="min-w-0 flex-1">

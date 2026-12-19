@@ -2,6 +2,7 @@ import { Check, Plus, Star } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatINR, getDiscountPercent } from '../utils/pricing.js';
+import { getVariantImageStyle, getVariantVisual } from '../utils/variantVisuals.js';
 
 export function ProductCard({ product, onAddToBag }) {
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
@@ -9,6 +10,8 @@ export function ProductCard({ product, onAddToBag }) {
   const timerRef = useRef(null);
 
   const discountPercent = getDiscountPercent(product.mrp, product.price);
+  const activeVisual = getVariantVisual(product.id, selectedVariant);
+  const imageStyle = getVariantImageStyle(product.id, selectedVariant);
 
   useEffect(() => {
     return () => {
@@ -32,9 +35,10 @@ export function ProductCard({ product, onAddToBag }) {
       >
         <img
           src={product.image}
-          alt={`${product.brand} ${product.name}`}
+          alt={`${product.brand} ${product.name} in ${selectedVariant}`}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          style={imageStyle}
+          className="h-full w-full object-cover transition-[transform,filter] duration-300 group-hover:scale-105"
         />
         {product.badge && (
           <span className="absolute top-2.5 left-2.5 bg-[#111317] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
@@ -44,6 +48,16 @@ export function ProductCard({ product, onAddToBag }) {
         {discountPercent > 0 && (
           <span className="absolute right-0 bottom-0 bg-[#1ea7e1] px-2.5 py-1 font-mono text-xs font-bold text-[#111317]">
             −{discountPercent}%
+          </span>
+        )}
+        {activeVisual && (
+          <span className="absolute bottom-2 left-2 inline-flex items-center gap-1.5 border border-[#111317] bg-[#fbf7f0]/95 px-2 py-0.5 font-mono text-[10px] font-bold text-[#111317]">
+            <span
+              className="h-2.5 w-2.5 rounded-full border border-[#111317]/60"
+              style={{ backgroundColor: activeVisual.swatch }}
+              aria-hidden="true"
+            />
+            {selectedVariant}
           </span>
         )}
       </Link>
@@ -97,19 +111,27 @@ export function ProductCard({ product, onAddToBag }) {
           >
             {product.variants.map((variant) => {
               const isSelected = variant === selectedVariant;
+              const visual = getVariantVisual(product.id, variant);
               return (
                 <button
                   key={variant}
                   type="button"
                   onClick={() => setSelectedVariant(variant)}
                   aria-pressed={isSelected}
-                  className={`min-h-8 cursor-pointer border px-2.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 border px-2.5 text-xs font-semibold transition-colors ${
                     isSelected
                       ? 'border-[#111317] bg-[#1ea7e1] text-[#111317]'
                       : 'border-neutral-300 bg-[#fbf7f0] text-[#111317] hover:border-[#111317]'
                   }`}
                 >
-                  {variant}
+                  {visual && (
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-full border border-[#111317]/60"
+                      style={{ backgroundColor: visual.swatch }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{variant}</span>
                 </button>
               );
             })}
