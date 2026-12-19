@@ -23,6 +23,7 @@ import {
 } from '../data/productDetails.js';
 import { PRODUCTS } from '../data/products.js';
 import { getEstimatedDeliveryDate } from '../utils/bagHelpers.js';
+import { flyImageToBag } from '../utils/flyToBag.js';
 import { formatINR, FREE_DELIVERY_THRESHOLD, getDiscountPercent } from '../utils/pricing.js';
 import { getVariantImage, getVariantVisual } from '../utils/variantVisuals.js';
 
@@ -74,6 +75,7 @@ function ProductDetailContent({ product }) {
   const [pincodeError, setPincodeError] = useState('');
 
   const addTimerRef = useRef(null);
+  const imgRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -140,10 +142,15 @@ function ProductDetailContent({ product }) {
   });
 
   function handleAddToBag() {
-    addToBag(product, selectedVariant, quantity);
     setJustAdded(true);
     if (addTimerRef.current) clearTimeout(addTimerRef.current);
     addTimerRef.current = setTimeout(() => setJustAdded(false), 1800);
+
+    flyImageToBag({
+      sourceEl: imgRef.current,
+      imageSrc: displayImage,
+      onArrive: () => addToBag(product, selectedVariant, quantity),
+    });
   }
 
   function handleCheckPincode(e) {
@@ -180,6 +187,7 @@ function ProductDetailContent({ product }) {
         <div className="space-y-4 lg:sticky lg:top-24">
           <div className="relative aspect-square w-full overflow-hidden border-2 border-[#111317] bg-[#fbf7f0] shadow-[6px_6px_0px_#1ea7e1]">
             <img
+              ref={imgRef}
               src={displayImage}
               alt={`${product.brand} ${product.name} in ${selectedVariant}`}
               className="h-full w-full object-cover"

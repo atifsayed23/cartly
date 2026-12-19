@@ -1,6 +1,7 @@
 import { Check, Plus, Star } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { flyImageToBag } from '../utils/flyToBag.js';
 import { formatINR, getDiscountPercent } from '../utils/pricing.js';
 import { getVariantImage, getVariantVisual } from '../utils/variantVisuals.js';
 
@@ -8,6 +9,7 @@ export function ProductCard({ product, onAddToBag }) {
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
   const [justAdded, setJustAdded] = useState(false);
   const timerRef = useRef(null);
+  const imgRef = useRef(null);
 
   const discountPercent = getDiscountPercent(product.mrp, product.price);
   const activeVisual = getVariantVisual(product.id, selectedVariant);
@@ -20,10 +22,15 @@ export function ProductCard({ product, onAddToBag }) {
   }, []);
 
   function handleAdd() {
-    onAddToBag(product, selectedVariant);
     setJustAdded(true);
     if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setJustAdded(false), 1400);
+    timerRef.current = setTimeout(() => setJustAdded(false), 1600);
+
+    flyImageToBag({
+      sourceEl: imgRef.current,
+      imageSrc: displayImage,
+      onArrive: () => onAddToBag(product, selectedVariant),
+    });
   }
 
   return (
@@ -34,6 +41,7 @@ export function ProductCard({ product, onAddToBag }) {
         className="relative block aspect-square w-full overflow-hidden border-b-2 border-[#111317] bg-[#e8e0d2]"
       >
         <img
+          ref={imgRef}
           src={displayImage}
           alt={`${product.brand} ${product.name} in ${selectedVariant}`}
           loading="lazy"

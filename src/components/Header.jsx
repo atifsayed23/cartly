@@ -1,6 +1,7 @@
 import { ShoppingBag } from 'lucide-react';
 import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../context/cartContext.js';
+import { HEADER_BAG_TARGET_ID } from '../utils/flyToBag.js';
 import { BrandMark } from './BrandMark.jsx';
 
 export function Header() {
@@ -51,15 +52,27 @@ export function Header() {
         </nav>
 
         <Link
+          id={HEADER_BAG_TARGET_ID}
+          key={`bag-btn-${itemCount}`}
           to="/bag"
           aria-label={`Shopping bag with ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`}
-          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-[#111317] bg-[#111317] px-4 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-[#1ea7e1] hover:text-[#111317]"
+          className={`relative inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-[#111317] bg-[#111317] px-4 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1ea7e1] hover:text-[#111317] ${
+            itemCount > 0 ? 'animate-bag-bump' : ''
+          }`}
         >
+          {itemCount > 0 && (
+            <span
+              className="animate-bag-ring-burst pointer-events-none absolute inset-0 rounded-full border-2 border-[#1ea7e1]"
+              aria-hidden="true"
+            />
+          )}
           <ShoppingBag className="h-4 w-4" aria-hidden="true" />
           <span>Bag</span>
           <span
             className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none ${
-              itemCount > 0 ? 'bg-[#1ea7e1] text-[#111317]' : 'bg-white/20 text-white'
+              itemCount > 0
+                ? 'animate-bag-badge-pop bg-[#1ea7e1] text-[#111317]'
+                : 'bg-white/20 text-white'
             }`}
             aria-hidden="true"
           >
