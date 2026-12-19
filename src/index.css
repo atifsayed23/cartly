@@ -245,15 +245,15 @@
 }
 
 .animate-bag-bump {
-  animation: bag-bump 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: bag-bump 0.68s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .animate-bag-badge-pop {
-  animation: bag-badge-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: bag-badge-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .animate-bag-ring-burst {
-  animation: bag-ring-burst 0.55s ease-out forwards;
+  animation: bag-ring-burst 0.72s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

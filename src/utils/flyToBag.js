@@ -74,7 +74,7 @@ export function flyImageToBag({ sourceEl, imageSrc, onArrive }) {
   };
 
   // Fallback timer ensures the item is always added even in backgrounded tabs.
-  const fallbackTimer = window.setTimeout(cleanupAndArrive, 750);
+  const fallbackTimer = window.setTimeout(cleanupAndArrive, 1150);
 
   const animation = flyer.animate(
     [
@@ -96,7 +96,7 @@ export function flyImageToBag({ sourceEl, imageSrc, onArrive }) {
       },
     ],
     {
-      duration: 620,
+      duration: 980,
       easing: 'cubic-bezier(0.22, 0.85, 0.35, 1)',
       fill: 'forwards',
     }
