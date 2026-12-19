@@ -253,8 +253,11 @@ export function CartProvider({ children }) {
       const shippingAddress = address || selectedAddress;
       const order = {
         id: generateOrderId(now),
+        status: 'confirmed',
         placedAt: now.toISOString(),
         estimatedDelivery: getEstimatedDeliveryDate(now, 4),
+        cancelledAt: null,
+        cancelReason: null,
         items: cartState.bag.map((item) => ({ ...item })),
         coupon: appliedCoupon
           ? {
@@ -277,6 +280,48 @@ export function CartProvider({ children }) {
     },
     [appliedCoupon, cartState.bag, selectedAddress, totals]
   );
+
+  const cancelOrder = useCallback((orderId, reason = '') => {
+    const cancelledAt = new Date().toISOString();
+    setOrders((prev) =>
+      prev.map((order) =>
+        order.id === orderId && order.status !== 'cancelled'
+          ? {
+              ...order,
+              status: 'cancelled',
+              cancelledAt,
+              cancelReason: reason.trim() || 'Cancelled by customer',
+            }
+          : order
+      )
+    );
+  }, []);
+
+  const reorderItems = useCallback((items = []) => {
+    if (!Array.isArray(items) || items.length === 0) return;
+    setLastRemovedItem(null);
+    setCartState((prev) => {
+      let nextBag = prev.bag;
+      for (const item of items) {
+        nextBag = addItemToBagList(
+          nextBag,
+          {
+            id: item.productId,
+            name: item.name,
+            brand: item.brand,
+            image: item.image,
+            price: item.price,
+            mrp: item.mrp,
+            variantLabel: item.variantLabel,
+            variants: [item.variant],
+          },
+          item.variant,
+          item.quantity
+        );
+      }
+      return resolveBagAndCoupon(nextBag, prev.appliedCouponCode, null, COUPONS);
+    });
+  }, []);
 
   const value = useMemo(
     () => ({
@@ -314,6 +359,8 @@ export function CartProvider({ children }) {
       orders,
       latestOrder,
       placeOrder,
+      cancelOrder,
+      reorderItems,
       lastPaymentMethod,
       setLastPaymentMethod,
     }),
@@ -323,6 +370,7 @@ export function CartProvider({ children }) {
       addresses,
       appliedCoupon,
       applyCoupon,
+      cancelOrder,
       cartState.appliedCouponCode,
       cartState.bag,
       cartState.couponNotice,
@@ -337,6 +385,7 @@ export function CartProvider({ children }) {
       removeAddress,
       removeCoupon,
       removeFromBag,
+      reorderItems,
       selectAddress,
       selectedAddress,
       selectedAddressId,
