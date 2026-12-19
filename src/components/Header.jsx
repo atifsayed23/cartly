@@ -4,15 +4,22 @@ import { useCart } from '../context/cartContext.js';
 import { BrandMark } from './BrandMark.jsx';
 
 export function Header() {
-  const { itemCount } = useCart();
+  const { itemCount, latestOrder } = useCart();
+
+  const navItems = [
+    { to: '/', label: 'Home', end: true },
+    { to: '/coupons', label: 'Coupons' },
+    { to: '/checkout', label: 'Checkout' },
+    ...(latestOrder ? [{ to: '/success', label: 'Last Order' }] : []),
+  ];
 
   return (
     <header className="sticky top-0 z-30 border-b-2 border-[#111317] bg-white">
       <div className="h-1 w-full bg-[#1ea7e1]" aria-hidden="true" />
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="inline-flex min-h-11 items-center gap-2.5 pr-2 text-[#111317]"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2.5 pr-1 text-[#111317]"
         >
           <BrandMark className="h-8 w-8 shrink-0" />
           <span
@@ -23,50 +30,66 @@ export function Header() {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-1.5 sm:gap-3">
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              `hidden min-h-10 items-center rounded-full px-4 text-xs font-bold uppercase tracking-wider transition-colors sm:inline-flex ${
-                isActive
-                  ? 'bg-[#111317] text-white'
-                  : 'text-[#111317] hover:bg-[#e8f6fc]'
-              }`
-            }
-          >
-            Shop
-          </NavLink>
-          <NavLink
-            to="/coupons"
-            className={({ isActive }) =>
-              `hidden min-h-10 items-center rounded-full px-4 text-xs font-bold uppercase tracking-wider transition-colors sm:inline-flex ${
-                isActive
-                  ? 'bg-[#111317] text-white'
-                  : 'text-[#111317] hover:bg-[#e8f6fc]'
-              }`
-            }
-          >
-            Coupons
-          </NavLink>
-          <Link
-            to="/bag"
-            aria-label={`Shopping bag with ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 border-[#111317] bg-[#111317] px-4 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-[#1ea7e1] hover:text-[#111317]"
-          >
-            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Bag</span>
-            <span
-              className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none ${
-                itemCount > 0 ? 'bg-[#1ea7e1] text-[#111317]' : 'bg-white/20 text-white'
-              }`}
-              aria-hidden="true"
+        {/* Desktop navigation */}
+        <nav aria-label="Primary" className="hidden items-center gap-1.5 sm:flex md:gap-2">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                `inline-flex min-h-10 items-center rounded-full px-4 text-xs font-bold uppercase tracking-wider transition-colors ${
+                  isActive
+                    ? 'bg-[#1ea7e1] text-[#111317] ring-2 ring-[#111317]'
+                    : 'text-[#111317] hover:bg-[#e8f6fc]'
+                }`
+              }
             >
-              {itemCount}
-            </span>
-          </Link>
+              {item.label}
+            </NavLink>
+          ))}
         </nav>
+
+        <Link
+          to="/bag"
+          aria-label={`Shopping bag with ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`}
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border-2 border-[#111317] bg-[#111317] px-4 text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-[#1ea7e1] hover:text-[#111317]"
+        >
+          <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+          <span>Bag</span>
+          <span
+            className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none ${
+              itemCount > 0 ? 'bg-[#1ea7e1] text-[#111317]' : 'bg-white/20 text-white'
+            }`}
+            aria-hidden="true"
+          >
+            {itemCount}
+          </span>
+        </Link>
       </div>
+
+      {/* Compact mobile navigation row (fits cleanly at 360px) */}
+      <nav
+        aria-label="Mobile navigation"
+        className="flex items-center justify-around gap-1 border-t border-neutral-200 bg-[#f4f6f8] px-2 py-1.5 sm:hidden"
+      >
+        {navItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.end}
+            className={({ isActive }) =>
+              `inline-flex min-h-8 items-center rounded-full px-3 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                isActive
+                  ? 'bg-[#111317] text-[#1ea7e1]'
+                  : 'text-[#111317] hover:bg-white'
+              }`
+            }
+          >
+            {item.label}
+          </NavLink>
+        ))}
+      </nav>
     </header>
   );
 }

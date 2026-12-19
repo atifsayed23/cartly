@@ -185,9 +185,65 @@
   animation: success-check-draw 0.45s ease-out 0.25s forwards;
 }
 
+/* Diagonal clip reveal route transition */
+@keyframes diagonal-clip-reveal {
+  0% {
+    clip-path: polygon(0 0, 12% 0, 0 18%);
+    opacity: 0.7;
+  }
+  100% {
+    clip-path: polygon(0 0, 240% 0, 0 240%);
+    opacity: 1;
+  }
+}
+
+@keyframes diagonal-slash-wipe {
+  0% {
+    transform: translate(-120%, -120%) rotate(-32deg);
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(120%, 120%) rotate(-32deg);
+    opacity: 0;
+  }
+}
+
+.page-diagonal-reveal {
+  animation: diagonal-clip-reveal 0.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.diagonal-slash-overlay {
+  position: fixed;
+  inset: -60vh -60vw;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 38%,
+    #111317 38%,
+    #111317 42%,
+    #1ea7e1 42%,
+    #1ea7e1 52%,
+    #111317 52%,
+    #111317 55%,
+    transparent 55%
+  );
+  animation: diagonal-slash-wipe 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track {
+  .ticker-track,
+  .page-diagonal-reveal,
+  .diagonal-slash-overlay {
     animation: none;
+  }
+
+  .diagonal-slash-overlay {
+    display: none;
   }
 
   .animate-success-pop,
