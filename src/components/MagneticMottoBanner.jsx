@@ -1,8 +1,8 @@
 import { Flame } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
-const MAX_OFFSET_X = 28;
-const MAX_OFFSET_Y = 12;
+const MAX_OFFSET_X = 48;
+const MAX_OFFSET_Y = 26;
 const LERP_FACTOR = 0.14;
 
 export function MagneticMottoBanner() {
@@ -101,33 +101,33 @@ export function MagneticMottoBanner() {
   return (
     <div
       ref={containerRef}
-      className="relative flex min-h-20 cursor-crosshair items-center justify-center overflow-hidden border-2 border-[#111317] bg-[#fbf7f0] px-4 py-4 select-none sm:min-h-24 sm:px-8"
+      className="relative flex min-h-40 cursor-crosshair items-center justify-center overflow-hidden border-2 border-[#111317] bg-[#fbf7f0] px-6 py-10 select-none sm:min-h-56 sm:px-10 sm:py-14 lg:min-h-64"
       aria-label="You are about to look hot"
     >
       <div
         className="stripe-cyan-subtle pointer-events-none absolute inset-0 opacity-45"
         aria-hidden="true"
       />
-      {/* Subtle magnetic cyan aura tracking cursor */}
+      {/* Magnetic cyan aura tracking cursor */}
       <span
         ref={glowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1ea7e1]/30 opacity-0 blur-2xl"
+        className="pointer-events-none absolute h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1ea7e1]/30 opacity-0 blur-3xl"
         style={{ left: '50%', top: '50%' }}
       />
 
       <p
         ref={textRef}
-        className="relative flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-2xl font-black uppercase leading-none tracking-tight text-[#111317] will-change-transform sm:text-3xl md:text-4xl"
+        className="relative flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-4xl font-black uppercase leading-none tracking-tight text-[#111317] will-change-transform sm:text-6xl lg:text-7xl"
         style={{ fontFamily: 'var(--font-display)' }}
       >
-        <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-[#0b6f9d] sm:mr-1 sm:text-xs">
+        <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#0b6f9d] sm:text-sm">
           //
         </span>
         <span>You are about to look</span>
-        <span className="inline-flex items-center gap-1 border-2 border-[#111317] bg-[#1ea7e1] px-2.5 py-0.5 text-[#111317] shadow-[3px_3px_0px_#111317]">
+        <span className="inline-flex items-center gap-2 border-2 border-[#111317] bg-[#1ea7e1] px-4 py-1 text-[#111317] shadow-[5px_5px_0px_#111317]">
           Hot
-          <Flame className="h-5 w-5 fill-[#111317] text-[#111317] sm:h-6 sm:w-6" aria-hidden="true" />
+          <Flame className="h-8 w-8 fill-[#111317] text-[#111317] sm:h-11 sm:w-11" aria-hidden="true" />
         </span>
       </p>
     </div>
