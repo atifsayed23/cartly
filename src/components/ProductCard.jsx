@@ -1,5 +1,6 @@
 import { Check, Plus, Star } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { formatINR, getDiscountPercent } from '../utils/pricing.js';
 
 export function ProductCard({ product, onAddToBag }) {
@@ -24,7 +25,11 @@ export function ProductCard({ product, onAddToBag }) {
 
   return (
     <article className="group flex flex-col border-2 border-[#111317] bg-white transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#1ea7e1]">
-      <div className="relative aspect-square w-full overflow-hidden border-b-2 border-[#111317] bg-neutral-100">
+      <Link
+        to={`/product/${product.id}`}
+        aria-label={`View details for ${product.brand} ${product.name}`}
+        className="relative block aspect-square w-full overflow-hidden border-b-2 border-[#111317] bg-neutral-100"
+      >
         <img
           src={product.image}
           alt={`${product.brand} ${product.name}`}
@@ -41,7 +46,7 @@ export function ProductCard({ product, onAddToBag }) {
             −{discountPercent}%
           </span>
         )}
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col p-3.5">
         <div className="flex items-center justify-between gap-2">
@@ -58,7 +63,9 @@ export function ProductCard({ product, onAddToBag }) {
         </div>
 
         <h2 className="mt-1 line-clamp-2 text-base font-bold leading-snug text-[#111317]">
-          {product.name}
+          <Link to={`/product/${product.id}`} className="hover:text-[#0b6f9d] hover:underline">
+            {product.name}
+          </Link>
         </h2>
 
         <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">

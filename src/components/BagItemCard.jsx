@@ -1,4 +1,5 @@
 import { Minus, Plus, Trash2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { MAX_ITEM_QUANTITY } from '../utils/bagHelpers.js';
 import { formatINR, getDiscountPercent } from '../utils/pricing.js';
 
@@ -17,18 +18,22 @@ export function BagItemCard({
 
   return (
     <article className="flex flex-col gap-4 border-2 border-[#111317] bg-white p-4 sm:flex-row">
-      <div className="relative h-36 w-full shrink-0 overflow-hidden border border-[#111317] bg-neutral-100 sm:h-32 sm:w-28">
+      <Link
+        to={`/product/${item.productId}`}
+        aria-label={`View details for ${item.brand} ${item.name}`}
+        className="relative block h-36 w-full shrink-0 overflow-hidden border border-[#111317] bg-neutral-100 sm:h-32 sm:w-28"
+      >
         <img
           src={item.image}
           alt={`${item.brand} ${item.name}`}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
         />
         {discountPercent > 0 && (
           <span className="absolute right-0 bottom-0 bg-[#1ea7e1] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#111317]">
             −{discountPercent}%
           </span>
         )}
-      </div>
+      </Link>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
         <div className="flex items-start justify-between gap-3">
@@ -37,7 +42,9 @@ export function BagItemCard({
               {item.brand}
             </p>
             <h2 className="mt-0.5 text-base font-bold leading-snug text-[#111317]">
-              {item.name}
+              <Link to={`/product/${item.productId}`} className="hover:text-[#0b6f9d] hover:underline">
+                {item.name}
+              </Link>
             </h2>
             <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
               <span className="text-base font-extrabold text-[#111317]">{formatINR(linePrice)}</span>

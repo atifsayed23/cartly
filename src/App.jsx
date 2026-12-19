@@ -3,6 +3,7 @@ import { Layout } from './components/Layout.jsx';
 import { BagPage } from './pages/BagPage.jsx';
 import { CheckoutPage } from './pages/CheckoutPage.jsx';
 import { CouponsPage } from './pages/CouponsPage.jsx';
+import { ProductDetailPage } from './pages/ProductDetailPage.jsx';
 import { ProductListingPage } from './pages/ProductListingPage.jsx';
 import { SuccessPage } from './pages/SuccessPage.jsx';
 
@@ -12,6 +13,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<ProductListingPage />} />
+          <Route path="/product/:productId" element={<ProductDetailPage />} />
           <Route path="/bag" element={<BagPage />} />
           <Route path="/coupons" element={<CouponsPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
