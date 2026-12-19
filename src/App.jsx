@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout.jsx';
 import { BagPage } from './pages/BagPage.jsx';
+import { CouponsPage } from './pages/CouponsPage.jsx';
 import { ProductListingPage } from './pages/ProductListingPage.jsx';
 
 function StepPlaceholder({ step, title }) {
@@ -28,7 +29,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<ProductListingPage />} />
           <Route path="/bag" element={<BagPage />} />
-          <Route path="/coupons" element={<StepPlaceholder step="03" title="Coupons & Offers" />} />
+          <Route path="/coupons" element={<CouponsPage />} />
           <Route path="/checkout" element={<StepPlaceholder step="04" title="Checkout & Payment" />} />
           <Route path="/success" element={<StepPlaceholder step="05" title="Order Confirmed" />} />
           <Route path="*" element={<Navigate to="/" replace />} />
