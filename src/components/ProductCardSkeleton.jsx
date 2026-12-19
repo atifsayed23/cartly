@@ -4,8 +4,8 @@ export function ProductCardSkeleton() {
       className="flex flex-col border-2 border-neutral-200 bg-white"
       aria-hidden="true"
     >
-      <div className="aspect-[4/5] w-full animate-pulse bg-neutral-200" />
-      <div className="flex flex-1 flex-col gap-3 p-4">
+      <div className="aspect-square w-full animate-pulse bg-neutral-200" />
+      <div className="flex flex-1 flex-col gap-3 p-3.5">
         <div className="h-3 w-20 animate-pulse bg-neutral-200" />
         <div className="h-5 w-4/5 animate-pulse bg-neutral-200" />
         <div className="flex items-center gap-2">

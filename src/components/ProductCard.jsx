@@ -24,7 +24,7 @@ export function ProductCard({ product, onAddToBag }) {
 
   return (
     <article className="group flex flex-col border-2 border-[#111317] bg-white transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#1ea7e1]">
-      <div className="relative aspect-[4/5] w-full overflow-hidden border-b-2 border-[#111317] bg-neutral-100">
+      <div className="relative aspect-square w-full overflow-hidden border-b-2 border-[#111317] bg-neutral-100">
         <img
           src={product.image}
           alt={`${product.brand} ${product.name}`}
@@ -43,7 +43,7 @@ export function ProductCard({ product, onAddToBag }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3.5">
         <div className="flex items-center justify-between gap-2">
           <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0b6f9d]">
             {product.brand}
@@ -113,7 +113,7 @@ export function ProductCard({ product, onAddToBag }) {
           type="button"
           onClick={handleAdd}
           disabled={!product.inStock}
-          className={`mt-4 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#111317] px-4 text-xs font-bold uppercase tracking-wider transition-colors disabled:cursor-not-allowed disabled:border-neutral-300 disabled:bg-neutral-200 disabled:text-neutral-500 ${
+          className={`mt-3.5 inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#111317] px-4 text-xs font-bold uppercase tracking-wider transition-colors disabled:cursor-not-allowed disabled:border-neutral-300 disabled:bg-neutral-200 disabled:text-neutral-500 ${
             justAdded
               ? 'bg-[#1ea7e1] text-[#111317]'
               : 'bg-[#111317] text-white hover:bg-[#1ea7e1] hover:text-[#111317]'

@@ -35,6 +35,7 @@ export function CheckoutPage() {
     selectAddress,
     addAddress,
     placeOrder,
+    clearBag,
     lastPaymentMethod,
     setLastPaymentMethod,
   } = useCart();
@@ -138,6 +139,7 @@ export function CheckoutPage() {
         paymentDetail,
         address: selectedAddress,
       });
+      clearBag();
 
       submittingRef.current = false;
       setIsProcessing(false);

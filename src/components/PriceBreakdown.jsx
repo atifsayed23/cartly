@@ -79,9 +79,16 @@ export function PriceBreakdown({ totals, appliedCoupon = null, title = 'Price de
       </dl>
 
       {totalSavings > 0 && (
-        <div className="mt-4 flex items-center gap-2 bg-[#e8f6fc] px-3.5 py-2.5 text-xs font-bold text-[#111317]">
-          <Tag className="h-4 w-4 shrink-0 text-[#0b6f9d]" aria-hidden="true" />
-          <span>You&apos;re saving {formatINR(totalSavings)} on this order</span>
+        <div className="mt-4 flex items-start gap-2 bg-[#e8f6fc] px-3.5 py-2.5 text-xs font-bold text-[#111317]">
+          <Tag className="mt-0.5 h-4 w-4 shrink-0 text-[#0b6f9d]" aria-hidden="true" />
+          <span>
+            You&apos;re saving {formatINR(totalSavings)} on this order
+            {isFreeDelivery && (
+              <span className="mt-0.5 block font-normal text-neutral-600">
+                Includes {formatINR(DELIVERY_FEE)} free delivery savings
+              </span>
+            )}
+          </span>
         </div>
       )}
     </div>
