@@ -57,6 +57,7 @@ export function CheckoutPage() {
   const [paymentError, setPaymentError] = useState('');
   const submittingRef = useRef(false);
   const timerRef = useRef(null);
+  const checkoutSectionRef = useRef(null);
 
   useEffect(() => {
     return () => {
@@ -187,12 +188,15 @@ export function CheckoutPage() {
 
   return (
     <>
-      <OrderShatterOverlay active={isShattering} onComplete={handleShatterComplete} />
+      <OrderShatterOverlay
+        active={isShattering}
+        targetRef={checkoutSectionRef}
+        onComplete={handleShatterComplete}
+      />
       <section
+        ref={checkoutSectionRef}
         aria-labelledby="checkout-heading"
-        className={`space-y-6 transition-all duration-700 ${
-          isShattering ? 'translate-y-24 scale-95 opacity-0' : ''
-        }`}
+        className={`space-y-6 ${isShattering ? 'invisible' : ''}`}
       >
       <div className="flex flex-col gap-2 border-b-2 border-[#111317] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
