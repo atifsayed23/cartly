@@ -197,51 +197,15 @@
   }
 }
 
-@keyframes diagonal-slash-wipe {
-  0% {
-    transform: translate(-115%, -115%) rotate(-32deg);
-    opacity: 1;
-  }
-  55% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(115%, 115%) rotate(-32deg);
-    opacity: 0;
-  }
-}
-
 .page-diagonal-reveal {
-  animation: diagonal-clip-reveal 1s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  animation: diagonal-clip-reveal 0.85s cubic-bezier(0.65, 0, 0.35, 1) backwards;
   will-change: clip-path, opacity;
-}
-
-.diagonal-slash-overlay {
-  position: fixed;
-  inset: -70vh -70vw;
-  z-index: 60;
-  pointer-events: none;
-  will-change: transform, opacity;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    transparent 36%,
-    #0a0b0d 36%,
-    #0a0b0d 62%,
-    transparent 62%
-  );
-  animation: diagonal-slash-wipe 1.05s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ticker-track,
-  .page-diagonal-reveal,
-  .diagonal-slash-overlay {
+  .page-diagonal-reveal {
     animation: none;
-  }
-
-  .diagonal-slash-overlay {
-    display: none;
   }
 
   .animate-success-pop,
