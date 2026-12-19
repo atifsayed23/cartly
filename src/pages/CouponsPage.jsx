@@ -26,9 +26,7 @@ export function CouponsPage() {
       }
     }
 
-    // Show biggest savings first for available offers.
     available.sort((a, b) => b.validation.discount - a.validation.discount);
-    // Show closest-to-unlock first for unavailable offers.
     unavailable.sort((a, b) => (a.validation.amountNeeded || 0) - (b.validation.amountNeeded || 0));
 
     return {
@@ -60,22 +58,26 @@ export function CouponsPage() {
 
   return (
     <section aria-labelledby="coupons-heading" className="mx-auto max-w-3xl space-y-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-2 border-b-2 border-[#111317] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
+          <p className="inline-block bg-[#1ea7e1] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#111317]">
             Step 03 &middot; Coupons
           </p>
-          <h1 id="coupons-heading" className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-            Coupons &amp; Offers
+          <h1
+            id="coupons-heading"
+            className="mt-2 text-4xl font-black uppercase leading-none tracking-tight sm:text-5xl"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Drop Tickets &amp; Offers
           </h1>
-          <p className="mt-1 text-sm text-neutral-600">
-            Apply one coupon per order. Savings update your bag total immediately.
+          <p className="mt-1.5 text-sm text-neutral-600">
+            One coupon per order. Applying immediately updates your bag total.
           </p>
         </div>
 
         <Link
           to="/bag"
-          className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-neutral-700 hover:text-neutral-900"
+          className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#111317] hover:text-[#0b6f9d]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to bag
@@ -83,20 +85,20 @@ export function CouponsPage() {
       </div>
 
       {/* Bag subtotal context */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-200 bg-white px-5 py-4 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[#111317] bg-[#111317] px-5 py-4 text-sm text-white">
         <div className="flex items-center gap-2.5">
-          <ShoppingBag className="h-5 w-5 text-neutral-600" aria-hidden="true" />
+          <ShoppingBag className="h-5 w-5 text-[#1ea7e1]" aria-hidden="true" />
           {bag.length > 0 ? (
             <span>
               Bag subtotal:{' '}
-              <strong className="text-base text-neutral-900">{formatINR(totals.subtotal)}</strong>
-              <span className="ml-2 text-neutral-500">
+              <strong className="text-base text-[#1ea7e1]">{formatINR(totals.subtotal)}</strong>
+              <span className="ml-2 text-neutral-300">
                 ({totals.itemCount} {totals.itemCount === 1 ? 'item' : 'items'})
               </span>
             </span>
           ) : (
-            <span className="text-neutral-700">
-              Your bag is empty. Add items to unlock and apply coupons.
+            <span className="text-neutral-200">
+              Your bag is empty. Add items to unlock coupons.
             </span>
           )}
         </div>
@@ -104,14 +106,14 @@ export function CouponsPage() {
         {bag.length === 0 ? (
           <Link
             to="/"
-            className="inline-flex min-h-9 items-center rounded-lg bg-neutral-900 px-3.5 text-xs font-semibold text-white hover:bg-neutral-800"
+            className="inline-flex min-h-9 items-center rounded-full bg-[#1ea7e1] px-4 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-white"
           >
-            Browse products
+            Browse drop
           </Link>
         ) : appliedCoupon ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1ea7e1] px-3 py-1 font-mono text-[11px] font-bold text-[#111317]">
             <Tag className="h-3.5 w-3.5" aria-hidden="true" />
-            Active: {appliedCoupon.code} (−{formatINR(totals.couponDiscount)})
+            {appliedCoupon.code} (−{formatINR(totals.couponDiscount)})
           </span>
         ) : null}
       </div>
@@ -120,9 +122,12 @@ export function CouponsPage() {
       <form
         onSubmit={handleManualSubmit}
         noValidate
-        className="rounded-2xl border border-neutral-200 bg-white p-5"
+        className="border-2 border-[#111317] bg-white p-5"
       >
-        <label htmlFor="manual-coupon-input" className="block text-sm font-semibold text-neutral-900">
+        <label
+          htmlFor="manual-coupon-input"
+          className="block font-mono text-xs font-bold uppercase tracking-wider text-[#111317]"
+        >
           Have a coupon code?
         </label>
         <div className="mt-2.5 flex flex-col gap-2.5 sm:flex-row">
@@ -138,15 +143,13 @@ export function CouponsPage() {
             autoComplete="off"
             aria-invalid={Boolean(errorMessage)}
             aria-describedby={errorMessage ? 'manual-coupon-error' : undefined}
-            className={`min-h-11 flex-1 rounded-xl border bg-white px-4 font-mono text-sm uppercase tracking-wide text-neutral-900 placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-neutral-500 ${
-              errorMessage
-                ? 'border-red-500 focus-visible:outline-red-600'
-                : 'border-neutral-300 hover:border-neutral-400'
+            className={`min-h-11 flex-1 border-2 bg-white px-4 font-mono text-sm uppercase tracking-wider text-[#111317] placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-neutral-500 ${
+              errorMessage ? 'border-red-600' : 'border-neutral-300 focus:border-[#111317]'
             }`}
           />
           <button
             type="submit"
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl bg-neutral-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-neutral-800"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border-2 border-[#111317] bg-[#111317] px-6 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1ea7e1] hover:text-[#111317]"
           >
             Apply code
           </button>
@@ -156,7 +159,7 @@ export function CouponsPage() {
           <p
             id="manual-coupon-error"
             role="alert"
-            className="mt-2.5 flex items-start gap-1.5 text-sm font-medium text-red-700"
+            className="mt-2.5 flex items-start gap-1.5 text-sm font-semibold text-red-700"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{errorMessage}</span>
@@ -166,14 +169,19 @@ export function CouponsPage() {
 
       {/* Available coupons */}
       <div className="space-y-3">
-        <h2 className="text-lg font-bold text-neutral-900">
+        <h2
+          className="text-2xl font-black uppercase tracking-tight text-[#111317]"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
           Available for your bag{' '}
-          <span className="font-normal text-neutral-500">({availableCoupons.length})</span>
+          <span className="font-mono text-base font-bold text-[#0b6f9d]">
+            ({availableCoupons.length})
+          </span>
         </h2>
 
         {availableCoupons.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-neutral-300 bg-white p-6 text-center text-sm text-neutral-600">
-            No coupons unlocked yet. Check the offers below to see how much more to add.
+          <div className="border-2 border-dashed border-neutral-300 bg-white p-6 text-center text-sm text-neutral-600">
+            No coupons unlocked yet. Check the locked tickets below to see how much more to add.
           </div>
         ) : (
           <div className="space-y-3">
@@ -195,9 +203,14 @@ export function CouponsPage() {
       {/* Unavailable coupons */}
       {unavailableCoupons.length > 0 && (
         <div className="space-y-3">
-          <h2 className="text-lg font-bold text-neutral-900">
+          <h2
+            className="text-2xl font-black uppercase tracking-tight text-neutral-700"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
             More offers{' '}
-            <span className="font-normal text-neutral-500">({unavailableCoupons.length})</span>
+            <span className="font-mono text-base font-bold text-neutral-500">
+              ({unavailableCoupons.length})
+            </span>
           </h2>
           <div className="space-y-3">
             {unavailableCoupons.map(({ coupon, validation }) => (

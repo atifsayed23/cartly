@@ -16,31 +16,38 @@ export function BagItemCard({
   const variantSelectId = `bag-variant-${item.key}`;
 
   return (
-    <article className="flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-4 sm:flex-row">
-      <img
-        src={item.image}
-        alt={`${item.brand} ${item.name}`}
-        className="h-32 w-full shrink-0 rounded-xl bg-neutral-100 object-cover sm:h-32 sm:w-28"
-      />
+    <article className="flex flex-col gap-4 border-2 border-[#111317] bg-white p-4 sm:flex-row">
+      <div className="relative h-36 w-full shrink-0 overflow-hidden border border-[#111317] bg-neutral-100 sm:h-32 sm:w-28">
+        <img
+          src={item.image}
+          alt={`${item.brand} ${item.name}`}
+          className="h-full w-full object-cover"
+        />
+        {discountPercent > 0 && (
+          <span className="absolute right-0 bottom-0 bg-[#1ea7e1] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#111317]">
+            −{discountPercent}%
+          </span>
+        )}
+      </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0b6f9d]">
               {item.brand}
             </p>
-            <h2 className="mt-0.5 text-base font-semibold leading-snug text-neutral-900">
+            <h2 className="mt-0.5 text-base font-bold leading-snug text-[#111317]">
               {item.name}
             </h2>
             <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <span className="text-base font-bold text-neutral-900">{formatINR(linePrice)}</span>
+              <span className="text-base font-extrabold text-[#111317]">{formatINR(linePrice)}</span>
               {lineMrp > linePrice && (
                 <>
                   <span className="text-sm text-neutral-500 line-through">
                     <span className="sr-only">MRP </span>
                     {formatINR(lineMrp)}
                   </span>
-                  <span className="text-xs font-semibold text-emerald-700">
+                  <span className="text-xs font-bold text-emerald-700">
                     {discountPercent}% off
                   </span>
                 </>
@@ -57,7 +64,7 @@ export function BagItemCard({
             type="button"
             onClick={() => onRemove(item.key)}
             aria-label={`Remove ${item.name} (${item.variant}) from bag`}
-            className="inline-flex min-h-10 min-w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent text-neutral-500 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+            className="inline-flex min-h-10 min-w-10 shrink-0 cursor-pointer items-center justify-center border border-transparent text-neutral-500 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -67,7 +74,7 @@ export function BagItemCard({
           <div className="flex items-center gap-2">
             <label
               htmlFor={variantSelectId}
-              className="text-xs font-medium text-neutral-600"
+              className="font-mono text-[11px] font-bold uppercase text-neutral-600"
             >
               {item.variantLabel || 'Variant'}:
             </label>
@@ -75,7 +82,7 @@ export function BagItemCard({
               id={variantSelectId}
               value={item.variant}
               onChange={(e) => onVariantChange(item.key, e.target.value)}
-              className="min-h-10 cursor-pointer rounded-lg border border-neutral-300 bg-white px-2.5 text-xs font-semibold text-neutral-900 hover:border-neutral-900"
+              className="min-h-10 cursor-pointer border border-[#111317] bg-white px-2.5 text-xs font-bold text-[#111317] hover:bg-[#e8f6fc]"
             >
               {availableVariants.map((variant) => (
                 <option key={variant} value={variant}>
@@ -86,7 +93,7 @@ export function BagItemCard({
           </div>
 
           <div
-            className="inline-flex items-center rounded-lg border border-neutral-300 bg-white"
+            className="inline-flex items-center border-2 border-[#111317] bg-white"
             role="group"
             aria-label={`Quantity controls for ${item.name} (${item.variant})`}
           >
@@ -95,12 +102,12 @@ export function BagItemCard({
               onClick={() => onQuantityChange(item.key, item.quantity - 1)}
               disabled={item.quantity <= 1}
               aria-label={`Decrease quantity of ${item.name} (${item.variant})`}
-              className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-l-lg text-neutral-800 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent"
+              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center text-[#111317] transition-colors hover:bg-[#e8f6fc] disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent"
             >
               <Minus className="h-4 w-4" aria-hidden="true" />
             </button>
             <span
-              className="min-w-8 px-1 text-center text-sm font-semibold text-neutral-900"
+              className="min-w-8 border-x border-neutral-200 px-1 text-center font-mono text-sm font-bold text-[#111317]"
               aria-live="polite"
             >
               {item.quantity}
@@ -110,7 +117,7 @@ export function BagItemCard({
               onClick={() => onQuantityChange(item.key, item.quantity + 1)}
               disabled={item.quantity >= MAX_ITEM_QUANTITY}
               aria-label={`Increase quantity of ${item.name} (${item.variant})`}
-              className="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-r-lg text-neutral-800 transition-colors hover:bg-neutral-100 disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent"
+              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center text-[#111317] transition-colors hover:bg-[#e8f6fc] disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
             </button>

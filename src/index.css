@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cyan-brand: #1ea7e1;
+  --color-cyan-deep: #0b6f9d;
+  --color-cyan-tint: #e8f6fc;
+  --color-ink: #111317;
+  --color-ink-soft: #262b33;
+  --color-canvas: #f4f6f8;
+  --font-display: "Barlow Condensed", "Impact", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
   html,
   body {
@@ -7,15 +19,123 @@
   }
 
   body {
-    @apply bg-neutral-50 text-neutral-900 antialiased;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    @apply antialiased;
     font-feature-settings: "tnum" on, "lnum" on;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-neutral-900;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
   }
 }
 
+/* Signature editorial diagonal stripes */
+.stripe-cyan {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #1ea7e1,
+    #1ea7e1 8px,
+    #111317 8px,
+    #111317 16px
+  );
+}
+
+.stripe-cyan-subtle {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(30, 167, 225, 0.22),
+    rgba(30, 167, 225, 0.22) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.stripe-bars-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #1ea7e1,
+    #1ea7e1 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* Hollow editorial display text */
+.text-outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #111317;
+}
+
+.text-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #ffffff;
+}
+
+/* Decorative CSS barcode accent (coupons + receipt) */
+.barcode-strip {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #111317 0px,
+    #111317 2px,
+    transparent 2px,
+    transparent 4px,
+    #111317 4px,
+    #111317 5px,
+    transparent 5px,
+    transparent 8px,
+    #111317 8px,
+    #111317 11px,
+    transparent 11px,
+    transparent 13px,
+    #111317 13px,
+    #111317 14px,
+    transparent 14px,
+    transparent 16px
+  );
+}
+
+.barcode-strip-muted {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #737b87 0px,
+    #737b87 2px,
+    transparent 2px,
+    transparent 4px,
+    #737b87 4px,
+    #737b87 5px,
+    transparent 5px,
+    transparent 8px,
+    #737b87 8px,
+    #737b87 11px,
+    transparent 11px,
+    transparent 13px
+  );
+}
+
+/* Subtle horizontal marquee ticker tape */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Success confirmation animations */
 @keyframes success-pop {
   0% {
     opacity: 0;
@@ -33,12 +153,12 @@
 
 @keyframes success-ring {
   0% {
-    opacity: 0.7;
+    opacity: 0.8;
     transform: scale(0.85);
   }
   100% {
     opacity: 0;
-    transform: scale(1.6);
+    transform: scale(1.65);
   }
 }
 
@@ -66,6 +186,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+
   .animate-success-pop,
   .animate-success-ring,
   .animate-success-check {

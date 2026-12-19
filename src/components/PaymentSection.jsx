@@ -40,12 +40,14 @@ export function PaymentSection({
   const showCardNameError = touched.cardName && Boolean(cardValidation.errors.name);
 
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-5">
+    <div className="border-2 border-[#111317] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-base font-semibold text-neutral-900">Payment method</h2>
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-neutral-500">
-          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-          Demo &middot; mocked securely
+        <h2 className="text-base font-bold uppercase tracking-wide text-[#111317]">
+          Payment method
+        </h2>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-neutral-600">
+          <Lock className="h-3.5 w-3.5 text-[#0b6f9d]" aria-hidden="true" />
+          Secured demo checkout
         </span>
       </div>
 
@@ -68,12 +70,12 @@ export function PaymentSection({
               aria-checked={isSelected}
               disabled={isDisabled}
               onClick={() => onMethodChange(method.id)}
-              className={`flex min-h-16 items-center gap-3 rounded-xl border p-3.5 text-left transition-colors ${
+              className={`flex min-h-16 items-center gap-3 border-2 p-3.5 text-left transition-colors ${
                 isDisabled
                   ? 'cursor-not-allowed border-neutral-200 bg-neutral-100 text-neutral-400'
                   : isSelected
-                    ? 'cursor-pointer border-neutral-900 bg-neutral-900 text-white'
-                    : 'cursor-pointer border-neutral-200 bg-white text-neutral-900 hover:border-neutral-400'
+                    ? 'cursor-pointer border-[#111317] bg-[#e8f6fc] text-[#111317]'
+                    : 'cursor-pointer border-neutral-200 bg-white text-[#111317] hover:border-[#111317]'
               }`}
             >
               <Icon
@@ -81,33 +83,40 @@ export function PaymentSection({
                   isDisabled
                     ? 'text-neutral-400'
                     : isSelected
-                      ? 'text-orange-400'
-                      : 'text-neutral-700'
+                      ? 'text-[#0b6f9d]'
+                      : 'text-neutral-600'
                 }`}
                 aria-hidden="true"
               />
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold">{method.label}</p>
+                <p className="text-sm font-bold">{method.label}</p>
                 <p
                   className={`truncate text-xs ${
-                    isDisabled
-                      ? 'text-neutral-400'
-                      : isSelected
-                        ? 'text-neutral-300'
-                        : 'text-neutral-500'
+                    isDisabled ? 'text-neutral-400' : 'text-neutral-600'
                   }`}
                 >
                   {isDisabled ? `Only under ${formatINR(COD_MAX_LIMIT)}` : method.subtitle}
                 </p>
               </div>
-              {isSelected && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
+              <span
+                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                  isDisabled
+                    ? 'border-neutral-300 bg-neutral-100'
+                    : isSelected
+                      ? 'border-[#111317] bg-[#1ea7e1] text-[#111317]'
+                      : 'border-neutral-300 bg-white'
+                }`}
+                aria-hidden="true"
+              >
+                {isSelected && <Check className="h-3 w-3" />}
+              </span>
             </button>
           );
         })}
       </div>
 
       {!codAvailable && (
-        <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-900">
+        <p className="mt-3 border-l-4 border-amber-500 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-950">
           Cash on Delivery is available only for orders strictly under {formatINR(COD_MAX_LIMIT)}.
           Please pay using UPI, Card, or Net Banking.
         </p>
@@ -118,7 +127,7 @@ export function PaymentSection({
         {activeMethod === 'upi' && (
           <div className="space-y-4">
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+              <p className="mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-600">
                 Choose UPI app
               </p>
               <div className="grid grid-cols-3 gap-2.5" role="radiogroup" aria-label="UPI app">
@@ -131,13 +140,13 @@ export function PaymentSection({
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => onUpiAppChange(app.id)}
-                      className={`flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-xl border px-2 py-2 text-center transition-colors ${
+                      className={`flex min-h-12 cursor-pointer flex-col items-center justify-center border-2 px-2 py-2 text-center transition-colors ${
                         isSelected
-                          ? 'border-neutral-900 bg-neutral-50 font-semibold text-neutral-900 ring-1 ring-neutral-900'
-                          : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400'
+                          ? 'border-[#111317] bg-[#111317] font-bold text-white'
+                          : 'border-neutral-200 bg-white text-[#111317] hover:border-[#111317]'
                       }`}
                     >
-                      <span className="text-xs font-semibold sm:text-sm">{app.name}</span>
+                      <span className="text-xs font-bold sm:text-sm">{app.name}</span>
                     </button>
                   );
                 })}
@@ -145,7 +154,7 @@ export function PaymentSection({
             </div>
 
             <div>
-              <label htmlFor="upi-id-input" className="mb-1.5 block text-sm font-semibold text-neutral-900">
+              <label htmlFor="upi-id-input" className="mb-1.5 block text-sm font-semibold text-[#111317]">
                 Enter UPI ID
               </label>
               <input
@@ -158,8 +167,8 @@ export function PaymentSection({
                 autoComplete="off"
                 aria-invalid={showUpiError}
                 aria-describedby="upi-id-help"
-                className={`min-h-11 w-full rounded-xl border bg-white px-4 text-sm text-neutral-900 ${
-                  showUpiError ? 'border-red-500' : 'border-neutral-300 hover:border-neutral-400'
+                className={`min-h-11 w-full border bg-white px-4 text-sm text-[#111317] ${
+                  showUpiError ? 'border-red-600' : 'border-neutral-300 focus:border-[#111317]'
                 }`}
               />
               {showUpiError ? (
@@ -178,21 +187,21 @@ export function PaymentSection({
 
         {activeMethod === 'card' && (
           <div className="space-y-4">
-            <p className="rounded-xl bg-neutral-50 px-3.5 py-2.5 text-xs text-neutral-600">
+            <p className="border-l-4 border-[#1ea7e1] bg-[#f4f6f8] px-3.5 py-2.5 text-xs text-neutral-700">
               Demo only &mdash; card details are never stored or sent anywhere. Try{' '}
-              <code className="font-mono font-semibold text-neutral-800">4111 1111 1111 1111</code>{' '}
+              <code className="font-mono font-bold text-[#111317]">4111 1111 1111 1111</code>{' '}
               (Visa) or{' '}
-              <code className="font-mono font-semibold text-neutral-800">5500 0000 0000 0004</code>{' '}
+              <code className="font-mono font-bold text-[#111317]">5500 0000 0000 0004</code>{' '}
               (Mastercard).
             </p>
 
             <div>
               <div className="mb-1.5 flex items-center justify-between gap-2">
-                <label htmlFor="card-number-input" className="text-sm font-semibold text-neutral-900">
+                <label htmlFor="card-number-input" className="text-sm font-semibold text-[#111317]">
                   Card number
                 </label>
                 {cardValidation.network && (
-                  <span className="rounded-full bg-neutral-900 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-white">
+                  <span className="bg-[#1ea7e1] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase text-[#111317]">
                     {cardValidation.network}
                   </span>
                 )}
@@ -208,10 +217,10 @@ export function PaymentSection({
                 placeholder="1234 5678 9012 3456"
                 autoComplete="cc-number"
                 aria-invalid={showCardNumberError}
-                className={`min-h-11 w-full rounded-xl border bg-white px-4 font-mono text-sm tracking-wider text-neutral-900 ${
+                className={`min-h-11 w-full border bg-white px-4 font-mono text-sm tracking-wider text-[#111317] ${
                   showCardNumberError
-                    ? 'border-red-500'
-                    : 'border-neutral-300 hover:border-neutral-400'
+                    ? 'border-red-600'
+                    : 'border-neutral-300 focus:border-[#111317]'
                 }`}
               />
               {showCardNumberError && (
@@ -223,7 +232,7 @@ export function PaymentSection({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="card-expiry-input" className="mb-1.5 block text-sm font-semibold text-neutral-900">
+                <label htmlFor="card-expiry-input" className="mb-1.5 block text-sm font-semibold text-[#111317]">
                   Expiry (MM/YY)
                 </label>
                 <input
@@ -237,10 +246,10 @@ export function PaymentSection({
                   placeholder="08/29"
                   autoComplete="cc-exp"
                   aria-invalid={showCardExpiryError}
-                  className={`min-h-11 w-full rounded-xl border bg-white px-4 font-mono text-sm text-neutral-900 ${
+                  className={`min-h-11 w-full border bg-white px-4 font-mono text-sm text-[#111317] ${
                     showCardExpiryError
-                      ? 'border-red-500'
-                      : 'border-neutral-300 hover:border-neutral-400'
+                      ? 'border-red-600'
+                      : 'border-neutral-300 focus:border-[#111317]'
                   }`}
                 />
                 {showCardExpiryError && (
@@ -251,7 +260,7 @@ export function PaymentSection({
               </div>
 
               <div>
-                <label htmlFor="card-cvv-input" className="mb-1.5 block text-sm font-semibold text-neutral-900">
+                <label htmlFor="card-cvv-input" className="mb-1.5 block text-sm font-semibold text-[#111317]">
                   CVV
                 </label>
                 <input
@@ -267,10 +276,10 @@ export function PaymentSection({
                   placeholder="123"
                   autoComplete="cc-csc"
                   aria-invalid={showCardCvvError}
-                  className={`min-h-11 w-full rounded-xl border bg-white px-4 font-mono text-sm text-neutral-900 ${
+                  className={`min-h-11 w-full border bg-white px-4 font-mono text-sm text-[#111317] ${
                     showCardCvvError
-                      ? 'border-red-500'
-                      : 'border-neutral-300 hover:border-neutral-400'
+                      ? 'border-red-600'
+                      : 'border-neutral-300 focus:border-[#111317]'
                   }`}
                 />
                 {showCardCvvError && (
@@ -282,7 +291,7 @@ export function PaymentSection({
             </div>
 
             <div>
-              <label htmlFor="card-name-input" className="mb-1.5 block text-sm font-semibold text-neutral-900">
+              <label htmlFor="card-name-input" className="mb-1.5 block text-sm font-semibold text-[#111317]">
                 Name on card
               </label>
               <input
@@ -294,10 +303,10 @@ export function PaymentSection({
                 placeholder="Mohammed Atif Sayed"
                 autoComplete="cc-name"
                 aria-invalid={showCardNameError}
-                className={`min-h-11 w-full rounded-xl border bg-white px-4 text-sm text-neutral-900 ${
+                className={`min-h-11 w-full border bg-white px-4 text-sm text-[#111317] ${
                   showCardNameError
-                    ? 'border-red-500'
-                    : 'border-neutral-300 hover:border-neutral-400'
+                    ? 'border-red-600'
+                    : 'border-neutral-300 focus:border-[#111317]'
                 }`}
               />
               {showCardNameError && (
@@ -312,7 +321,7 @@ export function PaymentSection({
         {activeMethod === 'netbanking' && (
           <div className="space-y-4">
             <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+              <p className="mb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-600">
                 Popular banks
               </p>
               <div
@@ -329,10 +338,10 @@ export function PaymentSection({
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => onBankChange(bank.code)}
-                      className={`min-h-11 cursor-pointer rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                      className={`min-h-11 cursor-pointer border-2 px-3 py-2 text-xs font-bold transition-colors ${
                         isSelected
-                          ? 'border-neutral-900 bg-neutral-900 text-white'
-                          : 'border-neutral-200 bg-white text-neutral-800 hover:border-neutral-400'
+                          ? 'border-[#111317] bg-[#111317] text-white'
+                          : 'border-neutral-200 bg-white text-[#111317] hover:border-[#111317]'
                       }`}
                     >
                       {bank.name}
@@ -343,14 +352,14 @@ export function PaymentSection({
             </div>
 
             <div>
-              <label htmlFor="all-banks-select" className="mb-1.5 block text-sm font-semibold text-neutral-900">
+              <label htmlFor="all-banks-select" className="mb-1.5 block text-sm font-semibold text-[#111317]">
                 Or select from all banks
               </label>
               <select
                 id="all-banks-select"
                 value={selectedBank}
                 onChange={(e) => onBankChange(e.target.value)}
-                className="min-h-11 w-full cursor-pointer rounded-xl border border-neutral-300 bg-white px-3 text-sm text-neutral-900 hover:border-neutral-400"
+                className="min-h-11 w-full cursor-pointer border border-neutral-300 bg-white px-3 text-sm text-[#111317] focus:border-[#111317]"
               >
                 <option value="">Choose your bank…</option>
                 {ALL_BANKS.map((bank) => (
@@ -369,9 +378,9 @@ export function PaymentSection({
         )}
 
         {activeMethod === 'cod' && codAvailable && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-            <p className="font-semibold">Cash on Delivery available</p>
-            <p className="mt-1 text-xs text-emerald-800">
+          <div className="border-l-4 border-[#1ea7e1] bg-[#e8f6fc] p-4 text-sm text-[#111317]">
+            <p className="font-bold">Cash on Delivery available</p>
+            <p className="mt-1 text-xs text-neutral-700">
               Pay in cash or via UPI QR right at your doorstep when your order arrives. Eligible
               because your total is under {formatINR(COD_MAX_LIMIT)}.
             </p>

@@ -39,7 +39,6 @@ export function CheckoutPage() {
     setLastPaymentMethod,
   } = useCart();
 
-  // Derive active method safely so COD is never selected if total >= ₹5,000.
   const [chosenMethod, setChosenMethod] = useState(lastPaymentMethod || 'upi');
   const activeMethod = chosenMethod === 'cod' && !totals.codAvailable ? 'upi' : chosenMethod;
 
@@ -124,7 +123,6 @@ export function CheckoutPage() {
     setPaymentError('');
 
     timerRef.current = setTimeout(() => {
-      // Simulated failure path from Quickeee brief: fail@upi triggers retryable error.
       if (activeMethod === 'upi' && upiId.trim().toLowerCase() === 'fail@upi') {
         submittingRef.current = false;
         setIsProcessing(false);
@@ -154,17 +152,22 @@ export function CheckoutPage() {
 
   if (bag.length === 0) {
     return (
-      <section className="mx-auto flex max-w-lg flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-20 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-neutral-100 text-neutral-500">
+      <section className="mx-auto flex max-w-lg flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-white px-6 py-20 text-center">
+        <div className="flex h-16 w-16 items-center justify-center border-2 border-[#111317] bg-[#1ea7e1] text-[#111317]">
           <ShoppingBag className="h-8 w-8" aria-hidden="true" />
         </div>
-        <h1 className="mt-5 text-xl font-semibold text-neutral-900">Nothing to check out</h1>
+        <h1
+          className="mt-5 text-3xl font-black uppercase tracking-tight text-[#111317]"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          Nothing to check out
+        </h1>
         <p className="mt-2 text-sm text-neutral-600">
           Add items to your bag before heading to checkout.
         </p>
         <Link
           to="/"
-          className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-neutral-900 px-6 text-sm font-semibold text-white hover:bg-neutral-800"
+          className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[#111317] bg-[#111317] px-7 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#1ea7e1] hover:text-[#111317]"
         >
           Browse products
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -175,18 +178,22 @@ export function CheckoutPage() {
 
   return (
     <section aria-labelledby="checkout-heading" className="space-y-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-2 border-b-2 border-[#111317] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-            Step 04 &middot; Checkout &amp; Payment
+          <p className="inline-block bg-[#1ea7e1] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#111317]">
+            Step 04 &middot; Checkout
           </p>
-          <h1 id="checkout-heading" className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-            Checkout
+          <h1
+            id="checkout-heading"
+            className="mt-2 text-4xl font-black uppercase leading-none tracking-tight sm:text-5xl"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Checkout &amp; Payment
           </h1>
         </div>
         <Link
           to="/bag"
-          className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-neutral-700 hover:text-neutral-900"
+          className="inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#111317] hover:text-[#0b6f9d]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to bag
@@ -194,22 +201,22 @@ export function CheckoutPage() {
       </div>
 
       {/* Collapsible mobile order summary */}
-      <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white lg:hidden">
+      <div className="overflow-hidden border-2 border-[#111317] bg-white lg:hidden">
         <button
           type="button"
           onClick={() => setMobileSummaryOpen((prev) => !prev)}
           aria-expanded={mobileSummaryOpen}
-          className="flex min-h-14 w-full cursor-pointer items-center justify-between px-4 text-left text-sm font-semibold text-neutral-900"
+          className="flex min-h-14 w-full cursor-pointer items-center justify-between px-4 text-left text-sm font-bold text-[#111317]"
         >
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-2 uppercase tracking-wide">
             Order summary ({totals.itemCount} {totals.itemCount === 1 ? 'item' : 'items'})
             {mobileSummaryOpen ? (
-              <ChevronUp className="h-4 w-4 text-neutral-500" aria-hidden="true" />
+              <ChevronUp className="h-4 w-4 text-neutral-600" aria-hidden="true" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-neutral-500" aria-hidden="true" />
+              <ChevronDown className="h-4 w-4 text-neutral-600" aria-hidden="true" />
             )}
           </span>
-          <span className="text-base font-bold">{formatINR(totals.total)}</span>
+          <span className="text-base font-extrabold">{formatINR(totals.total)}</span>
         </button>
 
         {mobileSummaryOpen && (
@@ -220,15 +227,15 @@ export function CheckoutPage() {
                   <img
                     src={item.image}
                     alt={`${item.brand} ${item.name}`}
-                    className="h-12 w-10 shrink-0 rounded-lg bg-neutral-100 object-cover"
+                    className="h-12 w-10 shrink-0 border border-neutral-200 bg-neutral-100 object-cover"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold text-neutral-900">{item.name}</p>
+                    <p className="truncate font-semibold text-[#111317]">{item.name}</p>
                     <p className="text-neutral-500">
                       {item.variant} &times; {item.quantity}
                     </p>
                   </div>
-                  <p className="font-semibold text-neutral-900">
+                  <p className="font-bold text-[#111317]">
                     {formatINR(item.price * item.quantity)}
                   </p>
                 </li>
@@ -243,7 +250,7 @@ export function CheckoutPage() {
       {paymentError && (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 border-2 border-red-600 bg-red-50 p-4 text-sm font-medium text-red-950 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-2.5">
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-700" aria-hidden="true" />
@@ -253,7 +260,7 @@ export function CheckoutPage() {
             type="button"
             onClick={handlePay}
             disabled={!canSubmit}
-            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-red-700 px-4 text-xs font-semibold text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-red-700 px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Retry
@@ -302,10 +309,18 @@ export function CheckoutPage() {
 
         {/* Desktop sticky side panel */}
         <aside className="hidden space-y-4 lg:sticky lg:top-24 lg:block">
-          <div className="rounded-2xl border border-neutral-200 bg-white p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-neutral-900">Order items</h2>
-              <Link to="/bag" className="text-xs font-semibold text-orange-700 hover:underline">
+          <div className="border-2 border-[#111317] bg-white p-5">
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+              <h2
+                className="text-xl font-black uppercase tracking-wide text-[#111317]"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                Order items
+              </h2>
+              <Link
+                to="/bag"
+                className="font-mono text-xs font-bold uppercase text-[#0b6f9d] hover:underline"
+              >
                 Edit bag
               </Link>
             </div>
@@ -315,15 +330,15 @@ export function CheckoutPage() {
                   <img
                     src={item.image}
                     alt={`${item.brand} ${item.name}`}
-                    className="h-14 w-12 shrink-0 rounded-lg bg-neutral-100 object-cover"
+                    className="h-14 w-12 shrink-0 border border-neutral-200 bg-neutral-100 object-cover"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-neutral-900">{item.name}</p>
+                    <p className="truncate font-semibold text-[#111317]">{item.name}</p>
                     <p className="text-xs text-neutral-500">
                       {item.variant} &times; {item.quantity}
                     </p>
                   </div>
-                  <p className="shrink-0 font-semibold text-neutral-900">
+                  <p className="shrink-0 font-bold text-[#111317]">
                     {formatINR(item.price * item.quantity)}
                   </p>
                 </li>
@@ -338,7 +353,7 @@ export function CheckoutPage() {
             onClick={handlePay}
             disabled={!canSubmit}
             aria-busy={isProcessing}
-            className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-neutral-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:text-neutral-600"
+            className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#111317] bg-[#111317] px-6 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1ea7e1] hover:text-[#111317] disabled:cursor-not-allowed disabled:border-neutral-300 disabled:bg-neutral-200 disabled:text-neutral-500"
           >
             {isProcessing ? (
               <>
@@ -354,7 +369,7 @@ export function CheckoutPage() {
           </button>
 
           {!selectedAddress && (
-            <p className="text-center text-xs font-medium text-red-700">
+            <p className="text-center text-xs font-semibold text-red-700">
               Add or select a delivery address to continue.
             </p>
           )}
@@ -362,20 +377,20 @@ export function CheckoutPage() {
       </div>
 
       {/* Mobile sticky bottom Pay bar (stops cleanly above Footer) */}
-      <div className="sticky right-0 bottom-0 left-0 z-20 -mx-4 mt-6 border-t border-neutral-200 bg-white/95 p-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur sm:-mx-6 lg:hidden">
+      <div className="sticky right-0 bottom-0 left-0 z-20 -mx-4 mt-6 border-t-2 border-[#111317] bg-white p-3 shadow-[0_-4px_14px_rgba(17,19,23,0.08)] sm:-mx-6 lg:hidden">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-wide text-neutral-500">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-500">
               Total payable
             </p>
-            <p className="text-lg font-bold text-neutral-900">{formatINR(totals.total)}</p>
+            <p className="text-lg font-extrabold text-[#111317]">{formatINR(totals.total)}</p>
           </div>
           <button
             type="button"
             onClick={handlePay}
             disabled={!canSubmit}
             aria-busy={isProcessing}
-            className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-neutral-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:text-neutral-600"
+            className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#111317] bg-[#111317] px-4 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1ea7e1] hover:text-[#111317] disabled:cursor-not-allowed disabled:border-neutral-300 disabled:bg-neutral-200 disabled:text-neutral-500"
           >
             {isProcessing ? (
               <>

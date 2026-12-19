@@ -4,7 +4,7 @@ import { Header } from './Header.jsx';
 
 export function Layout() {
   return (
-    <div className="flex min-h-screen flex-col bg-neutral-50 text-neutral-900">
+    <div className="flex min-h-screen flex-col bg-[#f4f6f8] text-[#111317]">
       <Header />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <Outlet />

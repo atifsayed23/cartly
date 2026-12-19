@@ -98,17 +98,22 @@ export function SuccessPage() {
 
   if (!latestOrder) {
     return (
-      <section className="mx-auto flex max-w-lg flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-20 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-neutral-100 text-neutral-500">
+      <section className="mx-auto flex max-w-lg flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-white px-6 py-20 text-center">
+        <div className="flex h-16 w-16 items-center justify-center border-2 border-[#111317] bg-[#1ea7e1] text-[#111317]">
           <ShoppingBag className="h-8 w-8" aria-hidden="true" />
         </div>
-        <h1 className="mt-5 text-xl font-semibold text-neutral-900">No recent order found</h1>
+        <h1
+          className="mt-5 text-3xl font-black uppercase tracking-tight text-[#111317]"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          No recent order found
+        </h1>
         <p className="mt-2 text-sm text-neutral-600">
           Complete a checkout flow to view your order confirmation here.
         </p>
         <Link
           to="/"
-          className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-neutral-900 px-6 text-sm font-semibold text-white hover:bg-neutral-800"
+          className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-[#111317] bg-[#111317] px-7 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#1ea7e1] hover:text-[#111317]"
         >
           Start shopping
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -150,112 +155,134 @@ export function SuccessPage() {
 
   return (
     <section aria-labelledby="success-heading" className="mx-auto max-w-3xl space-y-6">
-      {/* Animated confirmation hero */}
-      <div className="rounded-3xl border border-emerald-200 bg-white px-6 py-8 text-center sm:px-10 sm:py-10">
-        <div className="relative mx-auto flex h-20 w-20 items-center justify-center">
-          <span
-            className="animate-success-ring absolute inset-0 rounded-full bg-emerald-200"
-            aria-hidden="true"
-          />
-          <div className="animate-success-pop relative flex h-20 w-20 items-center justify-center rounded-full bg-emerald-600 text-white shadow-sm">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-10 w-10"
+      {/* Animated receipt hero */}
+      <div className="overflow-hidden border-2 border-[#111317] bg-white shadow-[6px_6px_0px_#1ea7e1]">
+        <div className="stripe-cyan h-2 w-full" aria-hidden="true" />
+        <div className="px-6 py-8 text-center sm:px-10 sm:py-10">
+          <div className="relative mx-auto flex h-20 w-20 items-center justify-center">
+            <span
+              className="animate-success-ring absolute inset-0 rounded-full bg-[#1ea7e1]/40"
               aria-hidden="true"
-            >
-              <path
-                d="M5 13l4 4L19 7"
-                stroke="currentColor"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="animate-success-check"
-              />
-            </svg>
+            />
+            <div className="animate-success-pop relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#111317] bg-[#1ea7e1] text-[#111317]">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-10 w-10"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 13l4 4L19 7"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="animate-success-check"
+                />
+              </svg>
+            </div>
           </div>
-        </div>
 
-        <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-emerald-700">
-          Step 05 &middot; Order Confirmed
-        </p>
-        <h1
-          id="success-heading"
-          className="mt-1.5 text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl"
-        >
-          {isCod ? 'Order placed!' : 'Payment successful!'}
-        </h1>
-        <p className="mx-auto mt-2 max-w-md text-sm text-neutral-600">
-          Thank you for shopping with Cartly. Your demo order is confirmed and queued for dispatch.
-        </p>
-
-        {/* Order ID pill with copy */}
-        <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-2">
-          <span className="text-xs font-medium text-neutral-600">Order ID:</span>
-          <span className="font-mono text-sm font-bold text-neutral-900">{latestOrder.id}</span>
-          <button
-            type="button"
-            onClick={handleCopyOrderId}
-            aria-label={`Copy order ID ${latestOrder.id}`}
-            className="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-lg border border-neutral-300 bg-white px-2 text-xs font-medium text-neutral-700 hover:border-neutral-900"
+          <p className="mt-5 inline-block bg-[#111317] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#1ea7e1]">
+            Step 05 &middot; Order Confirmed
+          </p>
+          <h1
+            id="success-heading"
+            className="mt-3 text-4xl font-black uppercase leading-none tracking-tight text-[#111317] sm:text-5xl"
+            style={{ fontFamily: 'var(--font-display)' }}
           >
-            {copiedId ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
-                Copied
-              </>
-            ) : (
-              <>
-                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                Copy
-              </>
-            )}
-          </button>
+            {isCod ? 'Order placed!' : 'Payment successful!'}
+          </h1>
+          <p className="mx-auto mt-2.5 max-w-md text-sm text-neutral-600">
+            Thank you for shopping with Cartly. Your demo order is confirmed and queued for
+            dispatch.
+          </p>
+
+          {/* Order ID ticket pill */}
+          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 border-2 border-dashed border-[#111317] bg-[#f4f6f8] px-4 py-2">
+            <span className="font-mono text-[11px] font-bold uppercase text-neutral-600">
+              Order ID:
+            </span>
+            <span className="font-mono text-sm font-bold text-[#111317]">{latestOrder.id}</span>
+            <button
+              type="button"
+              onClick={handleCopyOrderId}
+              aria-label={`Copy order ID ${latestOrder.id}`}
+              className="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border border-[#111317] bg-white px-2.5 text-xs font-bold text-[#111317] hover:bg-[#1ea7e1]"
+            >
+              {copiedId ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
+                  Copied
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  Copy
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Metadata grid */}
+          <dl className="mt-6 grid grid-cols-1 gap-3 border-t-2 border-[#111317] pt-6 text-left sm:grid-cols-2 lg:grid-cols-4">
+            <div className="border border-neutral-200 bg-[#f4f6f8] p-3.5">
+              <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-500">
+                {isCod ? 'Due on delivery' : 'Amount paid'}
+              </dt>
+              <dd className="mt-1 text-lg font-extrabold text-[#111317]">
+                {formatINR(latestOrder.totals.total)}
+              </dd>
+            </div>
+
+            <div className="border border-neutral-200 bg-[#f4f6f8] p-3.5">
+              <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-500">
+                Payment method
+              </dt>
+              <dd className="mt-1 text-sm font-bold text-[#111317] break-words">
+                {latestOrder.paymentDetail}
+              </dd>
+            </div>
+
+            <div className="border border-neutral-200 bg-[#f4f6f8] p-3.5">
+              <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-500">
+                Date &amp; time
+              </dt>
+              <dd className="mt-1 text-sm font-bold text-[#111317]">
+                {formatOrderDateTime(latestOrder.placedAt)}
+              </dd>
+            </div>
+
+            <div className="border-2 border-[#111317] bg-[#e8f6fc] p-3.5">
+              <dt className="flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0b6f9d]">
+                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                Est. delivery
+              </dt>
+              <dd className="mt-1 text-sm font-extrabold text-[#111317]">
+                {formatDeliveryDate(latestOrder.estimatedDelivery)}
+              </dd>
+            </div>
+          </dl>
+
+          {/* Signature barcode stamp */}
+          <div className="mt-6 flex flex-col items-center gap-1.5 border-t border-dashed border-neutral-300 pt-5">
+            <span className="barcode-strip h-8 w-52 max-w-full" aria-hidden="true" />
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-neutral-500">
+              {latestOrder.id} &middot; VERIFIED
+            </span>
+          </div>
         </div>
-
-        {/* Key metadata grid */}
-        <dl className="mt-6 grid grid-cols-1 gap-3 border-t border-neutral-200 pt-6 text-left sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl bg-neutral-50 p-3.5">
-            <dt className="text-xs font-medium text-neutral-500">
-              {isCod ? 'Amount due on delivery' : 'Amount paid'}
-            </dt>
-            <dd className="mt-1 text-lg font-bold text-neutral-900">
-              {formatINR(latestOrder.totals.total)}
-            </dd>
-          </div>
-
-          <div className="rounded-xl bg-neutral-50 p-3.5">
-            <dt className="text-xs font-medium text-neutral-500">Payment method</dt>
-            <dd className="mt-1 text-sm font-semibold text-neutral-900 break-words">
-              {latestOrder.paymentDetail}
-            </dd>
-          </div>
-
-          <div className="rounded-xl bg-neutral-50 p-3.5">
-            <dt className="text-xs font-medium text-neutral-500">Date &amp; time</dt>
-            <dd className="mt-1 text-sm font-semibold text-neutral-900">
-              {formatOrderDateTime(latestOrder.placedAt)}
-            </dd>
-          </div>
-
-          <div className="rounded-xl bg-emerald-50 p-3.5">
-            <dt className="flex items-center gap-1 text-xs font-medium text-emerald-800">
-              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-              Estimated delivery
-            </dt>
-            <dd className="mt-1 text-sm font-bold text-emerald-900">
-              {formatDeliveryDate(latestOrder.estimatedDelivery)}
-            </dd>
-          </div>
-        </dl>
       </div>
 
       {/* Items summary + Delivery address + Breakdown */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_320px] lg:items-start">
         <div className="space-y-5">
-          <div className="rounded-2xl border border-neutral-200 bg-white p-5">
-            <h2 className="flex items-center gap-2 text-base font-semibold text-neutral-900">
-              <Package className="h-4 w-4 text-orange-600" aria-hidden="true" />
+          <div className="border-2 border-[#111317] bg-white p-5">
+            <h2
+              className="flex items-center gap-2 text-xl font-black uppercase tracking-wide text-[#111317]"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              <Package className="h-4 w-4 text-[#0b6f9d]" aria-hidden="true" />
               Items summary ({latestOrder.totals.itemCount}{' '}
               {latestOrder.totals.itemCount === 1 ? 'item' : 'items'})
             </h2>
@@ -266,18 +293,18 @@ export function SuccessPage() {
                   <img
                     src={item.image}
                     alt={`${item.brand} ${item.name}`}
-                    className="h-16 w-14 shrink-0 rounded-xl bg-neutral-100 object-cover"
+                    className="h-16 w-14 shrink-0 border border-[#111317] bg-neutral-100 object-cover"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0b6f9d]">
                       {item.brand}
                     </p>
-                    <p className="truncate text-sm font-semibold text-neutral-900">{item.name}</p>
+                    <p className="truncate text-sm font-bold text-[#111317]">{item.name}</p>
                     <p className="text-xs text-neutral-600">
                       {item.variantLabel}: {item.variant} &middot; Qty: {item.quantity}
                     </p>
                   </div>
-                  <p className="shrink-0 text-sm font-bold text-neutral-900">
+                  <p className="shrink-0 text-sm font-extrabold text-[#111317]">
                     {formatINR(item.price * item.quantity)}
                   </p>
                 </li>
@@ -286,14 +313,17 @@ export function SuccessPage() {
           </div>
 
           {latestOrder.address && (
-            <div className="rounded-2xl border border-neutral-200 bg-white p-5 text-sm">
-              <h2 className="flex items-center gap-2 text-base font-semibold text-neutral-900">
-                <MapPin className="h-4 w-4 text-orange-600" aria-hidden="true" />
+            <div className="border-2 border-[#111317] bg-white p-5 text-sm">
+              <h2
+                className="flex items-center gap-2 text-xl font-black uppercase tracking-wide text-[#111317]"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                <MapPin className="h-4 w-4 text-[#0b6f9d]" aria-hidden="true" />
                 Delivering to
               </h2>
-              <p className="mt-3 font-semibold text-neutral-900">
+              <p className="mt-3 font-bold text-[#111317]">
                 {latestOrder.address.fullName}{' '}
-                <span className="ml-1.5 rounded-full bg-neutral-200 px-2 py-0.5 text-[11px] font-semibold text-neutral-700">
+                <span className="ml-1.5 bg-[#111317] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-white">
                   {latestOrder.address.label}
                 </span>
               </p>
@@ -305,8 +335,8 @@ export function SuccessPage() {
                 {latestOrder.address.city}, {latestOrder.address.state} –{' '}
                 {latestOrder.address.pincode}
               </p>
-              <p className="mt-1 text-xs font-medium text-neutral-600">
-                Phone: +91 {latestOrder.address.phone}
+              <p className="mt-1 font-mono text-xs font-medium text-neutral-600">
+                +91 {latestOrder.address.phone}
               </p>
             </div>
           )}
@@ -322,7 +352,7 @@ export function SuccessPage() {
           <button
             type="button"
             onClick={handleDownloadReceipt}
-            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-5 text-sm font-semibold text-neutral-900 transition-colors hover:border-neutral-900 hover:bg-neutral-50"
+            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#111317] bg-white px-5 text-xs font-bold uppercase tracking-wider text-[#111317] transition-colors hover:bg-[#e8f6fc]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download receipt
@@ -331,7 +361,7 @@ export function SuccessPage() {
           <button
             type="button"
             onClick={handleContinueShopping}
-            className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-neutral-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800"
+            className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#111317] bg-[#111317] px-5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1ea7e1] hover:text-[#111317]"
           >
             Continue shopping
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

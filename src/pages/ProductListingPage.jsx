@@ -13,6 +13,14 @@ const SORT_OPTIONS = [
   { value: 'discount-desc', label: 'Discount: High to Low' },
 ];
 
+const TICKER_ITEMS = [
+  'FREE DELIVERY ABOVE ₹999',
+  'DROP 01 · CURATED ESSENTIALS',
+  'UP TO 50% OFF MRP',
+  'COD UNDER ₹5,000',
+  'USE CODE WELCOME200',
+];
+
 export function ProductListingPage() {
   const { addToBag } = useCart();
   const [isLoading, setIsLoading] = useState(true);
@@ -22,7 +30,6 @@ export function ProductListingPage() {
   const [announcement, setAnnouncement] = useState('');
   const announceTimerRef = useRef(null);
 
-  // Brief simulated load so reviewers can experience the skeleton state.
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 450);
     return () => clearTimeout(timer);
@@ -81,27 +88,83 @@ export function ProductListingPage() {
 
   return (
     <section aria-labelledby="catalog-heading" className="space-y-6">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-orange-600">
-            Step 01 &middot; Product Listing
-          </p>
-          <h1 id="catalog-heading" className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-            Everyday Essentials
-          </h1>
-          <p className="mt-1 text-sm text-neutral-600">
-            Pick a variant, add to your bag, and unlock free delivery on orders above ₹999.
-          </p>
+      {/* Bold split-tone street-editorial hero */}
+      <div className="overflow-hidden border-2 border-[#111317] bg-[#111317] text-white">
+        <div className="grid grid-cols-1 md:grid-cols-[1.35fr_1fr]">
+          <div className="relative p-6 sm:p-8 lg:p-10">
+            <p className="inline-block bg-[#1ea7e1] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#111317]">
+              Collection 01 &middot; Live Now
+            </p>
+            <h1
+              id="catalog-heading"
+              className="mt-4 text-5xl font-black uppercase leading-[0.88] tracking-tight sm:text-6xl lg:text-7xl"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              <span className="block text-white">Everyday</span>
+              <span className="text-outline-white block">Essentials</span>
+            </h1>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-300">
+              Curated apparel, footwear, everyday carry, and audio gear. Pick a variant and build
+              your bag — free delivery unlocks above ₹999.
+            </p>
+          </div>
+
+          <div className="relative flex flex-col justify-between overflow-hidden border-t-2 border-[#111317] bg-[#1ea7e1] p-6 text-[#111317] sm:p-8 md:border-t-0 md:border-l-2">
+            <div
+              className="stripe-cyan-subtle pointer-events-none absolute inset-0 opacity-40"
+              aria-hidden="true"
+            />
+            <div className="relative flex items-start justify-between">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest">
+                Drop // 2026
+              </span>
+              <span className="barcode-strip h-7 w-20" aria-hidden="true" />
+            </div>
+
+            <div className="relative mt-6">
+              <p
+                className="text-6xl font-black uppercase leading-[0.85] tracking-tight sm:text-7xl"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                Up to
+                <br />
+                50% off
+              </p>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <span className="rounded-full bg-[#111317] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+                  12 Curated Pieces
+                </span>
+                <span className="font-mono text-xs font-bold uppercase" aria-live="polite">
+                  {isLoading
+                    ? 'Loading…'
+                    : `${filteredProducts.length} shown`}
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
-        <p className="text-sm font-medium text-neutral-600" aria-live="polite">
-          {isLoading
-            ? 'Loading products…'
-            : `${filteredProducts.length} ${filteredProducts.length === 1 ? 'product' : 'products'}`}
-        </p>
+
+        {/* Scrolling editorial ticker tape */}
+        <div
+          className="overflow-hidden border-t-2 border-[#111317] bg-white py-2 text-[#111317]"
+          aria-hidden="true"
+        >
+          <div className="ticker-track">
+            {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
+              <span
+                key={idx}
+                className="mx-6 inline-flex items-center gap-6 font-mono text-[11px] font-bold uppercase tracking-[0.2em]"
+              >
+                <span>{item}</span>
+                <span className="h-2 w-2 bg-[#1ea7e1]" />
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Controls: Search, Category filter, Sort */}
-      <div className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-4">
+      <div className="space-y-4 border-2 border-[#111317] bg-white p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <label htmlFor="product-search" className="sr-only">
@@ -117,14 +180,14 @@ export function ProductListingPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by product, brand, or category…"
-              className="min-h-11 w-full rounded-xl border border-neutral-300 bg-white pr-10 pl-10 text-sm text-neutral-900 placeholder:text-neutral-500 hover:border-neutral-400"
+              className="min-h-11 w-full border border-neutral-300 bg-white pr-10 pl-10 text-sm text-[#111317] placeholder:text-neutral-500 hover:border-[#111317]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center text-neutral-500 hover:bg-neutral-100 hover:text-[#111317]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -132,7 +195,7 @@ export function ProductListingPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <ArrowUpDown className="h-4 w-4 shrink-0 text-neutral-600" aria-hidden="true" />
+            <ArrowUpDown className="h-4 w-4 shrink-0 text-[#111317]" aria-hidden="true" />
             <label htmlFor="product-sort" className="sr-only">
               Sort products
             </label>
@@ -140,7 +203,7 @@ export function ProductListingPage() {
               id="product-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="min-h-11 w-full cursor-pointer rounded-xl border border-neutral-300 bg-white px-3 text-sm font-medium text-neutral-900 hover:border-neutral-400 sm:w-52"
+              className="min-h-11 w-full cursor-pointer border border-neutral-300 bg-white px-3 text-sm font-semibold text-[#111317] hover:border-[#111317] sm:w-52"
             >
               {SORT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -152,9 +215,9 @@ export function ProductListingPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
-          <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+          <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-600">
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-            Category
+            Filter
           </span>
           {['All', ...CATEGORIES].map((category) => {
             const isSelected = selectedCategory === category;
@@ -164,10 +227,10 @@ export function ProductListingPage() {
                 type="button"
                 onClick={() => setSelectedCategory(category)}
                 aria-pressed={isSelected}
-                className={`min-h-10 cursor-pointer rounded-full border px-4 text-sm font-medium transition-colors ${
+                className={`min-h-10 cursor-pointer rounded-full border-2 px-4 text-xs font-bold uppercase tracking-wider transition-colors ${
                   isSelected
-                    ? 'border-neutral-900 bg-neutral-900 text-white'
-                    : 'border-neutral-300 bg-white text-neutral-800 hover:border-neutral-900'
+                    ? 'border-[#111317] bg-[#1ea7e1] text-[#111317]'
+                    : 'border-neutral-300 bg-white text-[#111317] hover:border-[#111317]'
                 }`}
               >
                 {category}
@@ -178,7 +241,7 @@ export function ProductListingPage() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="ml-auto min-h-10 cursor-pointer rounded-full px-3 text-xs font-semibold text-orange-700 underline-offset-2 hover:underline"
+              className="ml-auto min-h-10 cursor-pointer px-3 font-mono text-xs font-bold uppercase tracking-wider text-[#0b6f9d] underline underline-offset-4 hover:text-[#111317]"
             >
               Reset all
             </button>
@@ -203,16 +266,21 @@ export function ProductListingPage() {
           ))}
         </div>
       ) : filteredProducts.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-16 text-center">
-          <Search className="h-10 w-10 text-neutral-400" aria-hidden="true" />
-          <h2 className="mt-4 text-lg font-semibold text-neutral-900">No products found</h2>
+        <div className="flex flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-white px-6 py-16 text-center">
+          <Search className="h-10 w-10 text-[#1ea7e1]" aria-hidden="true" />
+          <h2
+            className="mt-4 text-3xl font-black uppercase tracking-tight text-[#111317]"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            No matches found
+          </h2>
           <p className="mt-1 max-w-sm text-sm text-neutral-600">
             We couldn&apos;t find anything matching your current search or category filter.
           </p>
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-5 inline-flex min-h-11 cursor-pointer items-center rounded-xl bg-neutral-900 px-5 text-sm font-semibold text-white hover:bg-neutral-800"
+            className="mt-5 inline-flex min-h-11 cursor-pointer items-center rounded-full border-2 border-[#111317] bg-[#111317] px-6 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#1ea7e1] hover:text-[#111317]"
           >
             Reset filters
           </button>
