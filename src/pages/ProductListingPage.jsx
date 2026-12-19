@@ -1,5 +1,6 @@
 import { ArrowUpDown, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { MagneticMottoBanner } from '../components/MagneticMottoBanner.jsx';
 import { ProductCard } from '../components/ProductCard.jsx';
 import { ProductCardSkeleton } from '../components/ProductCardSkeleton.jsx';
 import { useCart } from '../context/cartContext.js';
@@ -88,6 +89,9 @@ export function ProductListingPage() {
 
   return (
     <section aria-labelledby="catalog-heading" className="space-y-6">
+      {/* Magnetic cursor-follow motto strip above the 50% off hero */}
+      <MagneticMottoBanner />
+
       {/* Bold split-tone street-editorial hero */}
       <div className="overflow-hidden border-2 border-[#111317] bg-[#111317] text-white">
         <div className="grid grid-cols-1 md:grid-cols-[1.35fr_1fr]">
