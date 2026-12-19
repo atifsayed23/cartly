@@ -155,7 +155,10 @@ export function SuccessPage() {
   const isCod = latestOrder.paymentMethod === 'cod';
 
   return (
-    <section aria-labelledby="success-heading" className="mx-auto max-w-3xl space-y-6">
+    <section
+      aria-labelledby="success-heading"
+      className="animate-order-rise-up mx-auto max-w-3xl space-y-6"
+    >
       {/* Animated receipt hero */}
       <div className="overflow-hidden border-2 border-[#111317] bg-[#fbf7f0] shadow-[6px_6px_0px_#1ea7e1]">
         <div className="stripe-cyan h-2 w-full" aria-hidden="true" />

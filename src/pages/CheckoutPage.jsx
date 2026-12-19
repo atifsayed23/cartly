@@ -9,9 +9,10 @@ import {
   RotateCcw,
   ShoppingBag,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AddressSection } from '../components/AddressSection.jsx';
+import { OrderShatterOverlay } from '../components/OrderShatterOverlay.jsx';
 import { PaymentSection } from '../components/PaymentSection.jsx';
 import { PriceBreakdown } from '../components/PriceBreakdown.jsx';
 import { useCart } from '../context/cartContext.js';
@@ -52,6 +53,7 @@ export function CheckoutPage() {
   const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
 
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isShattering, setIsShattering] = useState(false);
   const [paymentError, setPaymentError] = useState('');
   const submittingRef = useRef(false);
   const timerRef = useRef(null);
@@ -142,18 +144,22 @@ export function CheckoutPage() {
       });
       clearBag();
 
-      submittingRef.current = false;
       setIsProcessing(false);
-      navigate('/success', { replace: true });
-    }, 1200);
+      setIsShattering(true);
+    }, 900);
   }
+
+  const handleShatterComplete = useCallback(() => {
+    submittingRef.current = false;
+    navigate('/success', { replace: true, state: { fromOrderShatter: true } });
+  }, [navigate]);
 
   const payButtonLabel =
     activeMethod === 'cod'
       ? `Place order · ${formatINR(totals.total)}`
       : `Pay ${formatINR(totals.total)}`;
 
-  if (bag.length === 0) {
+  if (bag.length === 0 && !isShattering) {
     return (
       <section className="mx-auto flex max-w-lg flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-[#fbf7f0] px-6 py-20 text-center">
         <div className="flex h-16 w-16 items-center justify-center border-2 border-[#111317] bg-[#1ea7e1] text-[#111317]">
@@ -180,7 +186,14 @@ export function CheckoutPage() {
   }
 
   return (
-    <section aria-labelledby="checkout-heading" className="space-y-6">
+    <>
+      <OrderShatterOverlay active={isShattering} onComplete={handleShatterComplete} />
+      <section
+        aria-labelledby="checkout-heading"
+        className={`space-y-6 transition-all duration-700 ${
+          isShattering ? 'translate-y-24 scale-95 opacity-0' : ''
+        }`}
+      >
       <div className="flex flex-col gap-2 border-b-2 border-[#111317] pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="inline-block bg-[#1ea7e1] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#111317]">
@@ -410,5 +423,6 @@ export function CheckoutPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }
