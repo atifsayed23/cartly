@@ -106,7 +106,7 @@ export function CouponsPage() {
         {bag.length === 0 ? (
           <Link
             to="/"
-            className="inline-flex min-h-9 items-center rounded-full bg-[#1ea7e1] px-4 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-white"
+            className="inline-flex min-h-9 items-center rounded-full bg-[#1ea7e1] px-4 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#fbf7f0]"
           >
             Browse drop
           </Link>
@@ -122,7 +122,7 @@ export function CouponsPage() {
       <form
         onSubmit={handleManualSubmit}
         noValidate
-        className="border-2 border-[#111317] bg-white p-5"
+        className="border-2 border-[#111317] bg-[#fbf7f0] p-5"
       >
         <label
           htmlFor="manual-coupon-input"
@@ -143,7 +143,7 @@ export function CouponsPage() {
             autoComplete="off"
             aria-invalid={Boolean(errorMessage)}
             aria-describedby={errorMessage ? 'manual-coupon-error' : undefined}
-            className={`min-h-11 flex-1 border-2 bg-white px-4 font-mono text-sm uppercase tracking-wider text-[#111317] placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-neutral-500 ${
+            className={`min-h-11 flex-1 border-2 bg-[#fbf7f0] px-4 font-mono text-sm uppercase tracking-wider text-[#111317] placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-neutral-500 ${
               errorMessage ? 'border-red-600' : 'border-neutral-300 focus:border-[#111317]'
             }`}
           />
@@ -180,7 +180,7 @@ export function CouponsPage() {
         </h2>
 
         {availableCoupons.length === 0 ? (
-          <div className="border-2 border-dashed border-neutral-300 bg-white p-6 text-center text-sm text-neutral-600">
+          <div className="border-2 border-dashed border-neutral-300 bg-[#fbf7f0] p-6 text-center text-sm text-neutral-600">
             No coupons unlocked yet. Check the locked tickets below to see how much more to add.
           </div>
         ) : (

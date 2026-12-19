@@ -17,11 +17,11 @@ export function BagItemCard({
   const variantSelectId = `bag-variant-${item.key}`;
 
   return (
-    <article className="flex flex-col gap-4 border-2 border-[#111317] bg-white p-4 sm:flex-row">
+    <article className="flex flex-col gap-4 border-2 border-[#111317] bg-[#fbf7f0] p-4 sm:flex-row">
       <Link
         to={`/product/${item.productId}`}
         aria-label={`View details for ${item.brand} ${item.name}`}
-        className="relative block h-36 w-full shrink-0 overflow-hidden border border-[#111317] bg-neutral-100 sm:h-32 sm:w-28"
+        className="relative block h-36 w-full shrink-0 overflow-hidden border border-[#111317] bg-[#e8e0d2] sm:h-32 sm:w-28"
       >
         <img
           src={item.image}
@@ -89,7 +89,7 @@ export function BagItemCard({
               id={variantSelectId}
               value={item.variant}
               onChange={(e) => onVariantChange(item.key, e.target.value)}
-              className="min-h-10 cursor-pointer border border-[#111317] bg-white px-2.5 text-xs font-bold text-[#111317] hover:bg-[#e8f6fc]"
+              className="min-h-10 cursor-pointer border border-[#111317] bg-[#fbf7f0] px-2.5 text-xs font-bold text-[#111317] hover:bg-[#e2f1f6]"
             >
               {availableVariants.map((variant) => (
                 <option key={variant} value={variant}>
@@ -100,7 +100,7 @@ export function BagItemCard({
           </div>
 
           <div
-            className="inline-flex items-center border-2 border-[#111317] bg-white"
+            className="inline-flex items-center border-2 border-[#111317] bg-[#fbf7f0]"
             role="group"
             aria-label={`Quantity controls for ${item.name} (${item.variant})`}
           >
@@ -109,7 +109,7 @@ export function BagItemCard({
               onClick={() => onQuantityChange(item.key, item.quantity - 1)}
               disabled={item.quantity <= 1}
               aria-label={`Decrease quantity of ${item.name} (${item.variant})`}
-              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center text-[#111317] transition-colors hover:bg-[#e8f6fc] disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent"
+              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center text-[#111317] transition-colors hover:bg-[#e2f1f6] disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent"
             >
               <Minus className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -124,7 +124,7 @@ export function BagItemCard({
               onClick={() => onQuantityChange(item.key, item.quantity + 1)}
               disabled={item.quantity >= MAX_ITEM_QUANTITY}
               aria-label={`Increase quantity of ${item.name} (${item.variant})`}
-              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center text-[#111317] transition-colors hover:bg-[#e8f6fc] disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent"
+              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center text-[#111317] transition-colors hover:bg-[#e2f1f6] disabled:cursor-not-allowed disabled:text-neutral-300 disabled:hover:bg-transparent"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
             </button>

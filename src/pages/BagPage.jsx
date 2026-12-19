@@ -95,7 +95,7 @@ export function BagPage() {
             <button
               type="button"
               onClick={undoRemove}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#1ea7e1] px-4 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-white"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full bg-[#1ea7e1] px-4 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#fbf7f0]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Undo
@@ -113,7 +113,7 @@ export function BagPage() {
       )}
 
       {bag.length === 0 ? (
-        <div className="flex flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-white px-6 py-20 text-center">
+        <div className="flex flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-[#fbf7f0] px-6 py-20 text-center">
           <div className="flex h-16 w-16 items-center justify-center border-2 border-[#111317] bg-[#1ea7e1] text-[#111317]">
             <ShoppingBag className="h-8 w-8" aria-hidden="true" />
           </div>
@@ -142,8 +142,8 @@ export function BagPage() {
             <div
               className={`border-2 border-[#111317] p-4 ${
                 totals.isFreeDelivery
-                  ? 'bg-[#e8f6fc] text-[#111317]'
-                  : 'bg-white text-[#111317]'
+                  ? 'bg-[#e2f1f6] text-[#111317]'
+                  : 'bg-[#fbf7f0] text-[#111317]'
               }`}
               role="status"
               aria-live="polite"
@@ -167,7 +167,7 @@ export function BagPage() {
                 )}
               </div>
               <div
-                className="mt-3 h-2.5 w-full overflow-hidden border border-[#111317] bg-neutral-100"
+                className="mt-3 h-2.5 w-full overflow-hidden border border-[#111317] bg-[#e8e0d2]"
                 role="progressbar"
                 aria-valuenow={deliveryProgress}
                 aria-valuemin={0}
@@ -199,7 +199,7 @@ export function BagPage() {
 
           {/* Right column: Coupon ticket + Price details + Checkout CTA */}
           <aside className="space-y-4 lg:sticky lg:top-24">
-            <div className="border-2 border-[#111317] bg-white p-5">
+            <div className="border-2 border-[#111317] bg-[#fbf7f0] p-5">
               <div className="flex items-center justify-between gap-2">
                 <h2
                   className="flex items-center gap-2 text-xl font-black uppercase tracking-wide text-[#111317]"
@@ -218,7 +218,7 @@ export function BagPage() {
               </div>
 
               {appliedCoupon && totals.couponDiscount > 0 ? (
-                <div className="mt-3 flex items-center justify-between gap-3 border-2 border-dashed border-[#111317] bg-[#e8f6fc] p-3">
+                <div className="mt-3 flex items-center justify-between gap-3 border-2 border-dashed border-[#111317] bg-[#e2f1f6] p-3">
                   <div className="min-w-0">
                     <p className="font-mono text-sm font-bold text-[#111317]">
                       {appliedCoupon.code}
@@ -231,7 +231,7 @@ export function BagPage() {
                     type="button"
                     onClick={removeCoupon}
                     aria-label={`Remove coupon ${appliedCoupon.code}`}
-                    className="inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-full border border-[#111317] bg-white px-3 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#111317] hover:text-white"
+                    className="inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded-full border border-[#111317] bg-[#fbf7f0] px-3 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#111317] hover:text-white"
                   >
                     Remove
                   </button>
@@ -239,7 +239,7 @@ export function BagPage() {
               ) : (
                 <Link
                   to="/coupons"
-                  className="mt-3 flex min-h-12 w-full items-center justify-between border-2 border-dashed border-[#111317] bg-[#f4f6f8] px-4 text-sm font-semibold text-[#111317] transition-colors hover:bg-[#e8f6fc]"
+                  className="mt-3 flex min-h-12 w-full items-center justify-between border-2 border-dashed border-[#111317] bg-[#f2ebe0] px-4 text-sm font-semibold text-[#111317] transition-colors hover:bg-[#e2f1f6]"
                 >
                   <span>Apply a coupon code</span>
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -250,7 +250,7 @@ export function BagPage() {
             <PriceBreakdown totals={totals} appliedCoupon={appliedCoupon} />
 
             {!totals.codAvailable && (
-              <p className="border-l-4 border-[#1ea7e1] bg-white px-3.5 py-2.5 text-xs font-medium text-neutral-700">
+              <p className="border-l-4 border-[#1ea7e1] bg-[#fbf7f0] px-3.5 py-2.5 text-xs font-medium text-neutral-700">
                 Cash on Delivery is available only for orders under {formatINR(COD_MAX_LIMIT)}.
                 Prepaid methods (UPI, Card, Net Banking) are available at checkout.
               </p>

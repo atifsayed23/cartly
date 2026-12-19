@@ -1,7 +1,7 @@
 export function ProductCardSkeleton() {
   return (
     <div
-      className="flex flex-col border-2 border-neutral-200 bg-white"
+      className="flex flex-col border-2 border-neutral-200 bg-[#fbf7f0]"
       aria-hidden="true"
     >
       <div className="aspect-square w-full animate-pulse bg-neutral-200" />

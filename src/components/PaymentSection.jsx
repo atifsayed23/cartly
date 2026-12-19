@@ -40,7 +40,7 @@ export function PaymentSection({
   const showCardNameError = touched.cardName && Boolean(cardValidation.errors.name);
 
   return (
-    <div className="border-2 border-[#111317] bg-white p-5">
+    <div className="border-2 border-[#111317] bg-[#fbf7f0] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-base font-bold uppercase tracking-wide text-[#111317]">
           Payment method
@@ -72,10 +72,10 @@ export function PaymentSection({
               onClick={() => onMethodChange(method.id)}
               className={`flex min-h-16 items-center gap-3 border-2 p-3.5 text-left transition-colors ${
                 isDisabled
-                  ? 'cursor-not-allowed border-neutral-200 bg-neutral-100 text-neutral-400'
+                  ? 'cursor-not-allowed border-neutral-200 bg-[#e8e0d2] text-neutral-400'
                   : isSelected
-                    ? 'cursor-pointer border-[#111317] bg-[#e8f6fc] text-[#111317]'
-                    : 'cursor-pointer border-neutral-200 bg-white text-[#111317] hover:border-[#111317]'
+                    ? 'cursor-pointer border-[#111317] bg-[#e2f1f6] text-[#111317]'
+                    : 'cursor-pointer border-neutral-200 bg-[#fbf7f0] text-[#111317] hover:border-[#111317]'
               }`}
             >
               <Icon
@@ -101,10 +101,10 @@ export function PaymentSection({
               <span
                 className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
                   isDisabled
-                    ? 'border-neutral-300 bg-neutral-100'
+                    ? 'border-neutral-300 bg-[#e8e0d2]'
                     : isSelected
                       ? 'border-[#111317] bg-[#1ea7e1] text-[#111317]'
-                      : 'border-neutral-300 bg-white'
+                      : 'border-neutral-300 bg-[#fbf7f0]'
                 }`}
                 aria-hidden="true"
               >
@@ -143,7 +143,7 @@ export function PaymentSection({
                       className={`flex min-h-12 cursor-pointer flex-col items-center justify-center border-2 px-2 py-2 text-center transition-colors ${
                         isSelected
                           ? 'border-[#111317] bg-[#111317] font-bold text-white'
-                          : 'border-neutral-200 bg-white text-[#111317] hover:border-[#111317]'
+                          : 'border-neutral-200 bg-[#fbf7f0] text-[#111317] hover:border-[#111317]'
                       }`}
                     >
                       <span className="text-xs font-bold sm:text-sm">{app.name}</span>
@@ -167,7 +167,7 @@ export function PaymentSection({
                 autoComplete="off"
                 aria-invalid={showUpiError}
                 aria-describedby="upi-id-help"
-                className={`min-h-11 w-full border bg-white px-4 text-sm text-[#111317] ${
+                className={`min-h-11 w-full border bg-[#fbf7f0] px-4 text-sm text-[#111317] ${
                   showUpiError ? 'border-red-600' : 'border-neutral-300 focus:border-[#111317]'
                 }`}
               />
@@ -187,7 +187,7 @@ export function PaymentSection({
 
         {activeMethod === 'card' && (
           <div className="space-y-4">
-            <p className="border-l-4 border-[#1ea7e1] bg-[#f4f6f8] px-3.5 py-2.5 text-xs text-neutral-700">
+            <p className="border-l-4 border-[#1ea7e1] bg-[#f2ebe0] px-3.5 py-2.5 text-xs text-neutral-700">
               Demo only &mdash; card details are never stored or sent anywhere. Try{' '}
               <code className="font-mono font-bold text-[#111317]">4111 1111 1111 1111</code>{' '}
               (Visa) or{' '}
@@ -217,7 +217,7 @@ export function PaymentSection({
                 placeholder="1234 5678 9012 3456"
                 autoComplete="cc-number"
                 aria-invalid={showCardNumberError}
-                className={`min-h-11 w-full border bg-white px-4 font-mono text-sm tracking-wider text-[#111317] ${
+                className={`min-h-11 w-full border bg-[#fbf7f0] px-4 font-mono text-sm tracking-wider text-[#111317] ${
                   showCardNumberError
                     ? 'border-red-600'
                     : 'border-neutral-300 focus:border-[#111317]'
@@ -246,7 +246,7 @@ export function PaymentSection({
                   placeholder="08/29"
                   autoComplete="cc-exp"
                   aria-invalid={showCardExpiryError}
-                  className={`min-h-11 w-full border bg-white px-4 font-mono text-sm text-[#111317] ${
+                  className={`min-h-11 w-full border bg-[#fbf7f0] px-4 font-mono text-sm text-[#111317] ${
                     showCardExpiryError
                       ? 'border-red-600'
                       : 'border-neutral-300 focus:border-[#111317]'
@@ -276,7 +276,7 @@ export function PaymentSection({
                   placeholder="123"
                   autoComplete="cc-csc"
                   aria-invalid={showCardCvvError}
-                  className={`min-h-11 w-full border bg-white px-4 font-mono text-sm text-[#111317] ${
+                  className={`min-h-11 w-full border bg-[#fbf7f0] px-4 font-mono text-sm text-[#111317] ${
                     showCardCvvError
                       ? 'border-red-600'
                       : 'border-neutral-300 focus:border-[#111317]'
@@ -303,7 +303,7 @@ export function PaymentSection({
                 placeholder="Mohammed Atif Sayed"
                 autoComplete="cc-name"
                 aria-invalid={showCardNameError}
-                className={`min-h-11 w-full border bg-white px-4 text-sm text-[#111317] ${
+                className={`min-h-11 w-full border bg-[#fbf7f0] px-4 text-sm text-[#111317] ${
                   showCardNameError
                     ? 'border-red-600'
                     : 'border-neutral-300 focus:border-[#111317]'
@@ -341,7 +341,7 @@ export function PaymentSection({
                       className={`min-h-11 cursor-pointer border-2 px-3 py-2 text-xs font-bold transition-colors ${
                         isSelected
                           ? 'border-[#111317] bg-[#111317] text-white'
-                          : 'border-neutral-200 bg-white text-[#111317] hover:border-[#111317]'
+                          : 'border-neutral-200 bg-[#fbf7f0] text-[#111317] hover:border-[#111317]'
                       }`}
                     >
                       {bank.name}
@@ -359,7 +359,7 @@ export function PaymentSection({
                 id="all-banks-select"
                 value={selectedBank}
                 onChange={(e) => onBankChange(e.target.value)}
-                className="min-h-11 w-full cursor-pointer border border-neutral-300 bg-white px-3 text-sm text-[#111317] focus:border-[#111317]"
+                className="min-h-11 w-full cursor-pointer border border-neutral-300 bg-[#fbf7f0] px-3 text-sm text-[#111317] focus:border-[#111317]"
               >
                 <option value="">Choose your bank…</option>
                 {ALL_BANKS.map((bank) => (
@@ -378,7 +378,7 @@ export function PaymentSection({
         )}
 
         {activeMethod === 'cod' && codAvailable && (
-          <div className="border-l-4 border-[#1ea7e1] bg-[#e8f6fc] p-4 text-sm text-[#111317]">
+          <div className="border-l-4 border-[#1ea7e1] bg-[#e2f1f6] p-4 text-sm text-[#111317]">
             <p className="font-bold">Cash on Delivery available</p>
             <p className="mt-1 text-xs text-neutral-700">
               Pay in cash or via UPI QR right at your doorstep when your order arrives. Eligible

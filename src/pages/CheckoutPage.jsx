@@ -154,7 +154,7 @@ export function CheckoutPage() {
 
   if (bag.length === 0) {
     return (
-      <section className="mx-auto flex max-w-lg flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-white px-6 py-20 text-center">
+      <section className="mx-auto flex max-w-lg flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-[#fbf7f0] px-6 py-20 text-center">
         <div className="flex h-16 w-16 items-center justify-center border-2 border-[#111317] bg-[#1ea7e1] text-[#111317]">
           <ShoppingBag className="h-8 w-8" aria-hidden="true" />
         </div>
@@ -203,7 +203,7 @@ export function CheckoutPage() {
       </div>
 
       {/* Collapsible mobile order summary */}
-      <div className="overflow-hidden border-2 border-[#111317] bg-white lg:hidden">
+      <div className="overflow-hidden border-2 border-[#111317] bg-[#fbf7f0] lg:hidden">
         <button
           type="button"
           onClick={() => setMobileSummaryOpen((prev) => !prev)}
@@ -229,7 +229,7 @@ export function CheckoutPage() {
                   <img
                     src={item.image}
                     alt={`${item.brand} ${item.name}`}
-                    className="h-12 w-10 shrink-0 border border-neutral-200 bg-neutral-100 object-cover"
+                    className="h-12 w-10 shrink-0 border border-neutral-200 bg-[#e8e0d2] object-cover"
                   />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold text-[#111317]">{item.name}</p>
@@ -311,7 +311,7 @@ export function CheckoutPage() {
 
         {/* Desktop sticky side panel */}
         <aside className="hidden space-y-4 lg:sticky lg:top-24 lg:block">
-          <div className="border-2 border-[#111317] bg-white p-5">
+          <div className="border-2 border-[#111317] bg-[#fbf7f0] p-5">
             <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
               <h2
                 className="text-xl font-black uppercase tracking-wide text-[#111317]"
@@ -332,7 +332,7 @@ export function CheckoutPage() {
                   <img
                     src={item.image}
                     alt={`${item.brand} ${item.name}`}
-                    className="h-14 w-12 shrink-0 border border-neutral-200 bg-neutral-100 object-cover"
+                    className="h-14 w-12 shrink-0 border border-neutral-200 bg-[#e8e0d2] object-cover"
                   />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold text-[#111317]">{item.name}</p>
@@ -379,7 +379,7 @@ export function CheckoutPage() {
       </div>
 
       {/* Mobile sticky bottom Pay bar (stops cleanly above Footer) */}
-      <div className="sticky right-0 bottom-0 left-0 z-20 -mx-4 mt-6 border-t-2 border-[#111317] bg-white p-3 shadow-[0_-4px_14px_rgba(17,19,23,0.08)] sm:-mx-6 lg:hidden">
+      <div className="sticky right-0 bottom-0 left-0 z-20 -mx-4 mt-6 border-t-2 border-[#111317] bg-[#fbf7f0] p-3 shadow-[0_-4px_14px_rgba(17,19,23,0.08)] sm:-mx-6 lg:hidden">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
           <div>
             <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-500">

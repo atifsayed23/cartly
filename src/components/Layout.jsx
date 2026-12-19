@@ -13,7 +13,7 @@ export function Layout() {
   }, [pathname, hash]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f4f6f8] text-[#111317]">
+    <div className="flex min-h-screen flex-col bg-[#f2ebe0] text-[#111317]">
       <Header />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div key={pathname} className="page-diagonal-reveal">

@@ -49,7 +49,7 @@ export function AddressSection({
   }
 
   return (
-    <div className="border-2 border-[#111317] bg-white p-5">
+    <div className="border-2 border-[#111317] bg-[#fbf7f0] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-base font-bold uppercase tracking-wide text-[#111317]">
           <MapPin className="h-4 w-4 text-[#0b6f9d]" aria-hidden="true" />
@@ -61,7 +61,7 @@ export function AddressSection({
             <button
               type="button"
               onClick={() => setMode('select')}
-              className="inline-flex min-h-9 cursor-pointer items-center rounded-full border border-[#111317] bg-white px-3.5 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#e8f6fc]"
+              className="inline-flex min-h-9 cursor-pointer items-center rounded-full border border-[#111317] bg-[#fbf7f0] px-3.5 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#e2f1f6]"
             >
               Change
             </button>
@@ -71,7 +71,7 @@ export function AddressSection({
                 setErrors({});
                 setMode('new');
               }}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-[#111317] bg-white px-3.5 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#e8f6fc]"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-[#111317] bg-[#fbf7f0] px-3.5 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#e2f1f6]"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               Add new
@@ -86,7 +86,7 @@ export function AddressSection({
               setErrors({});
               setMode('summary');
             }}
-            className="inline-flex min-h-9 cursor-pointer items-center rounded-full px-3 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:bg-neutral-100 hover:text-[#111317]"
+            className="inline-flex min-h-9 cursor-pointer items-center rounded-full px-3 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:bg-[#e8e0d2] hover:text-[#111317]"
           >
             Cancel
           </button>
@@ -94,7 +94,7 @@ export function AddressSection({
       </div>
 
       {mode === 'summary' && selectedAddress && (
-        <div className="mt-4 border-l-4 border-[#1ea7e1] bg-[#f4f6f8] p-4 text-sm">
+        <div className="mt-4 border-l-4 border-[#1ea7e1] bg-[#f2ebe0] p-4 text-sm">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-bold text-[#111317]">{selectedAddress.fullName}</span>
             <span className="bg-[#111317] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-white">
@@ -130,8 +130,8 @@ export function AddressSection({
                 }}
                 className={`flex w-full cursor-pointer items-start justify-between gap-3 border-2 p-4 text-left text-sm transition-colors ${
                   isSelected
-                    ? 'border-[#111317] bg-[#e8f6fc]'
-                    : 'border-neutral-200 bg-white hover:border-[#111317]'
+                    ? 'border-[#111317] bg-[#e2f1f6]'
+                    : 'border-neutral-200 bg-[#fbf7f0] hover:border-[#111317]'
                 }`}
               >
                 <div>
@@ -154,7 +154,7 @@ export function AddressSection({
                   className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
                     isSelected
                       ? 'border-[#111317] bg-[#1ea7e1] text-[#111317]'
-                      : 'border-neutral-300 bg-white'
+                      : 'border-neutral-300 bg-[#fbf7f0]'
                   }`}
                   aria-hidden="true"
                 >
@@ -170,7 +170,7 @@ export function AddressSection({
               setErrors({});
               setMode('new');
             }}
-            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 border-2 border-dashed border-[#111317] bg-[#f4f6f8] px-4 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#e8f6fc]"
+            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 border-2 border-dashed border-[#111317] bg-[#f2ebe0] px-4 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#e2f1f6]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Add a new address
@@ -190,7 +190,7 @@ export function AddressSection({
                 className={`min-h-9 cursor-pointer rounded-full border-2 px-4 text-xs font-bold uppercase tracking-wider ${
                   form.label === label
                     ? 'border-[#111317] bg-[#1ea7e1] text-[#111317]'
-                    : 'border-neutral-300 bg-white text-[#111317] hover:border-[#111317]'
+                    : 'border-neutral-300 bg-[#fbf7f0] text-[#111317] hover:border-[#111317]'
                 }`}
               >
                 {label}

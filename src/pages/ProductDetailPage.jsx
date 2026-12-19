@@ -86,7 +86,7 @@ function ProductDetailContent({ product }) {
 
   if (!product) {
     return (
-      <section className="mx-auto flex max-w-lg flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-white px-6 py-20 text-center">
+      <section className="mx-auto flex max-w-lg flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-[#fbf7f0] px-6 py-20 text-center">
         <h1
           className="text-3xl font-black uppercase tracking-tight text-[#111317]"
           style={{ fontFamily: 'var(--font-display)' }}
@@ -175,7 +175,7 @@ function ProductDetailContent({ product }) {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start">
         {/* Left: Product image + trust badges */}
         <div className="space-y-4 lg:sticky lg:top-24">
-          <div className="relative aspect-square w-full overflow-hidden border-2 border-[#111317] bg-white shadow-[6px_6px_0px_#1ea7e1]">
+          <div className="relative aspect-square w-full overflow-hidden border-2 border-[#111317] bg-[#fbf7f0] shadow-[6px_6px_0px_#1ea7e1]">
             <img
               src={product.image}
               alt={`${product.brand} ${product.name}`}
@@ -194,19 +194,19 @@ function ProductDetailContent({ product }) {
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="border border-[#111317] bg-white p-3">
+            <div className="border border-[#111317] bg-[#fbf7f0] p-3">
               <Truck className="mx-auto h-4 w-4 text-[#0b6f9d]" aria-hidden="true" />
               <p className="mt-1 font-mono text-[10px] font-bold uppercase text-[#111317]">
                 Free &gt; ₹999
               </p>
             </div>
-            <div className="border border-[#111317] bg-white p-3">
+            <div className="border border-[#111317] bg-[#fbf7f0] p-3">
               <CheckCircle2 className="mx-auto h-4 w-4 text-[#0b6f9d]" aria-hidden="true" />
               <p className="mt-1 font-mono text-[10px] font-bold uppercase text-[#111317]">
                 7-Day Returns
               </p>
             </div>
-            <div className="border border-[#111317] bg-white p-3">
+            <div className="border border-[#111317] bg-[#fbf7f0] p-3">
               <ShieldCheck className="mx-auto h-4 w-4 text-[#0b6f9d]" aria-hidden="true" />
               <p className="mt-1 font-mono text-[10px] font-bold uppercase text-[#111317]">
                 100% Authentic
@@ -217,14 +217,14 @@ function ProductDetailContent({ product }) {
 
         {/* Right: Info, variant picker, suggested size, delivery, add to bag */}
         <div className="space-y-6">
-          <div className="border-2 border-[#111317] bg-white p-5 sm:p-6">
+          <div className="border-2 border-[#111317] bg-[#fbf7f0] p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#0b6f9d]">
                 {product.brand} &middot; {product.category}
               </p>
               <a
                 href="#reviews"
-                className="inline-flex items-center gap-1.5 border border-[#111317] bg-[#f4f6f8] px-2.5 py-1 text-xs font-bold text-[#111317] hover:bg-[#e8f6fc]"
+                className="inline-flex items-center gap-1.5 border border-[#111317] bg-[#f2ebe0] px-2.5 py-1 text-xs font-bold text-[#111317] hover:bg-[#e2f1f6]"
               >
                 <Star className="h-3.5 w-3.5 fill-[#1ea7e1] text-[#111317]" aria-hidden="true" />
                 <span>{product.rating.toFixed(1)}</span>
@@ -297,7 +297,7 @@ function ProductDetailContent({ product }) {
                       className={`relative min-h-11 min-w-14 cursor-pointer border-2 px-4 text-sm font-bold transition-colors ${
                         isSelected
                           ? 'border-[#111317] bg-[#1ea7e1] text-[#111317]'
-                          : 'border-neutral-300 bg-white text-[#111317] hover:border-[#111317]'
+                          : 'border-neutral-300 bg-[#fbf7f0] text-[#111317] hover:border-[#111317]'
                       }`}
                     >
                       {variant}
@@ -317,7 +317,7 @@ function ProductDetailContent({ product }) {
             {/* Qty + Add to Bag */}
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <div
-                className="inline-flex items-center self-start border-2 border-[#111317] bg-white"
+                className="inline-flex items-center self-start border-2 border-[#111317] bg-[#fbf7f0]"
                 role="group"
                 aria-label="Select quantity"
               >
@@ -326,7 +326,7 @@ function ProductDetailContent({ product }) {
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   disabled={quantity <= 1}
                   aria-label="Decrease quantity"
-                  className="inline-flex min-h-12 min-w-11 cursor-pointer items-center justify-center text-[#111317] hover:bg-[#e8f6fc] disabled:cursor-not-allowed disabled:text-neutral-300"
+                  className="inline-flex min-h-12 min-w-11 cursor-pointer items-center justify-center text-[#111317] hover:bg-[#e2f1f6] disabled:cursor-not-allowed disabled:text-neutral-300"
                 >
                   <Minus className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -338,7 +338,7 @@ function ProductDetailContent({ product }) {
                   onClick={() => setQuantity((q) => Math.min(5, q + 1))}
                   disabled={quantity >= 5}
                   aria-label="Increase quantity"
-                  className="inline-flex min-h-12 min-w-11 cursor-pointer items-center justify-center text-[#111317] hover:bg-[#e8f6fc] disabled:cursor-not-allowed disabled:text-neutral-300"
+                  className="inline-flex min-h-12 min-w-11 cursor-pointer items-center justify-center text-[#111317] hover:bg-[#e2f1f6] disabled:cursor-not-allowed disabled:text-neutral-300"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -368,7 +368,7 @@ function ProductDetailContent({ product }) {
             </div>
 
             {justAdded && (
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 bg-[#e8f6fc] px-3.5 py-2.5 text-xs font-bold text-[#111317]">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 bg-[#e2f1f6] px-3.5 py-2.5 text-xs font-bold text-[#111317]">
                 <span>
                   Added {quantity} &times; {product.name} ({selectedVariant})
                 </span>
@@ -384,7 +384,7 @@ function ProductDetailContent({ product }) {
           </div>
 
           {/* Suggested Size Card */}
-          <div className="border-2 border-[#111317] bg-white p-5">
+          <div className="border-2 border-[#111317] bg-[#fbf7f0] p-5">
             <div className="flex items-center justify-between gap-2">
               <h2
                 className="flex items-center gap-2 text-2xl font-black uppercase tracking-tight text-[#111317]"
@@ -441,14 +441,14 @@ function ProductDetailContent({ product }) {
                     />
                   </div>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-[#1ea7e1] bg-[#f4f6f8] px-3.5 py-2.5 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-[#1ea7e1] bg-[#f2ebe0] px-3.5 py-2.5 text-sm">
                   <span>
                     Recommended size: <strong className="text-[#111317]">{suggestedSize}</strong>
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedVariant(suggestedSize)}
-                    className="min-h-8 cursor-pointer rounded-full border border-[#111317] bg-white px-3 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#1ea7e1]"
+                    className="min-h-8 cursor-pointer rounded-full border border-[#111317] bg-[#fbf7f0] px-3 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#1ea7e1]"
                   >
                     {selectedVariant === suggestedSize ? 'Selected' : `Select ${suggestedSize}`}
                   </button>
@@ -480,14 +480,14 @@ function ProductDetailContent({ product }) {
                     className="mt-2 w-full accent-[#1ea7e1]"
                   />
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-[#1ea7e1] bg-[#f4f6f8] px-3.5 py-2.5 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-[#1ea7e1] bg-[#f2ebe0] px-3.5 py-2.5 text-sm">
                   <span>
                     Recommended size: <strong className="text-[#111317]">{suggestedSize}</strong>
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedVariant(suggestedSize)}
-                    className="min-h-8 cursor-pointer rounded-full border border-[#111317] bg-white px-3 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#1ea7e1]"
+                    className="min-h-8 cursor-pointer rounded-full border border-[#111317] bg-[#fbf7f0] px-3 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#1ea7e1]"
                   >
                     {selectedVariant === suggestedSize ? 'Selected' : `Select ${suggestedSize}`}
                   </button>
@@ -505,7 +505,7 @@ function ProductDetailContent({ product }) {
           </div>
 
           {/* Expected delivery date + pincode checker */}
-          <div className="border-2 border-[#111317] bg-white p-5">
+          <div className="border-2 border-[#111317] bg-[#fbf7f0] p-5">
             <h2
               className="flex items-center gap-2 text-2xl font-black uppercase tracking-tight text-[#111317]"
               style={{ fontFamily: 'var(--font-display)' }}
@@ -514,7 +514,7 @@ function ProductDetailContent({ product }) {
               Expected delivery
             </h2>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-l-4 border-[#1ea7e1] bg-[#e8f6fc] px-4 py-3">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-l-4 border-[#1ea7e1] bg-[#e2f1f6] px-4 py-3">
               <div>
                 <p className="text-sm font-bold text-[#111317]">
                   Delivery by {estimatedDelivery}
@@ -567,7 +567,7 @@ function ProductDetailContent({ product }) {
 
           {/* Product Highlights */}
           {highlights.length > 0 && (
-            <div className="border-2 border-[#111317] bg-white p-5">
+            <div className="border-2 border-[#111317] bg-[#fbf7f0] p-5">
               <h2
                 className="text-2xl font-black uppercase tracking-tight text-[#111317]"
                 style={{ fontFamily: 'var(--font-display)' }}
@@ -592,7 +592,7 @@ function ProductDetailContent({ product }) {
 
       {/* Size Chart / Spec Guide */}
       {sizeChart && (
-        <section id="size-chart" className="border-2 border-[#111317] bg-white p-5 sm:p-6">
+        <section id="size-chart" className="border-2 border-[#111317] bg-[#fbf7f0] p-5 sm:p-6">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0b6f9d]">
@@ -631,7 +631,7 @@ function ProductDetailContent({ product }) {
                   return (
                     <tr
                       key={row.key}
-                      className={isHighlighted ? 'bg-[#e8f6fc] font-bold' : 'bg-white'}
+                      className={isHighlighted ? 'bg-[#e2f1f6] font-bold' : 'bg-[#fbf7f0]'}
                     >
                       {row.values.map((val, idx) => (
                         <td
@@ -656,10 +656,10 @@ function ProductDetailContent({ product }) {
       )}
 
       {/* Customer Reviews */}
-      <section id="reviews" className="border-2 border-[#111317] bg-white p-5 sm:p-6">
+      <section id="reviews" className="border-2 border-[#111317] bg-[#fbf7f0] p-5 sm:p-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[240px_1fr] md:items-start">
           {/* Rating summary */}
-          <div className="border-2 border-[#111317] bg-[#f4f6f8] p-5 text-center md:text-left">
+          <div className="border-2 border-[#111317] bg-[#f2ebe0] p-5 text-center md:text-left">
             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#0b6f9d]">
               Customer Ratings
             </p>
@@ -680,7 +680,7 @@ function ProductDetailContent({ product }) {
               {starCounts.map(({ stars, pct }) => (
                 <div key={stars} className="flex items-center gap-2 text-xs font-mono">
                   <span className="w-6 font-bold text-[#111317]">{stars}★</span>
-                  <div className="h-2 flex-1 border border-[#111317] bg-white">
+                  <div className="h-2 flex-1 border border-[#111317] bg-[#fbf7f0]">
                     <div className="h-full bg-[#1ea7e1]" style={{ width: `${pct}%` }} />
                   </div>
                   <span className="w-8 text-right text-neutral-600">{pct}%</span>
@@ -705,7 +705,7 @@ function ProductDetailContent({ product }) {
               {reviews.map((review) => (
                 <article
                   key={review.id}
-                  className="border border-neutral-300 bg-[#f4f6f8] p-4"
+                  className="border border-neutral-300 bg-[#f2ebe0] p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -721,7 +721,7 @@ function ProductDetailContent({ product }) {
                   <p className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-neutral-600">
                     <strong className="text-[#111317]">{review.author}</strong>
                     <span>&middot; {review.city}</span>
-                    <span className="inline-flex items-center gap-1 bg-[#e8f6fc] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#0b6f9d]">
+                    <span className="inline-flex items-center gap-1 bg-[#e2f1f6] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#0b6f9d]">
                       <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                       Verified Buyer
                     </span>
@@ -747,7 +747,7 @@ function ProductDetailContent({ product }) {
               <Link
                 key={rel.id}
                 to={`/product/${rel.id}`}
-                className="group flex items-center gap-4 border-2 border-[#111317] bg-white p-3 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1ea7e1]"
+                className="group flex items-center gap-4 border-2 border-[#111317] bg-[#fbf7f0] p-3 transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1ea7e1]"
               >
                 <img
                   src={rel.image}

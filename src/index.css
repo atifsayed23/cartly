@@ -3,10 +3,10 @@
 @theme {
   --color-cyan-brand: #1ea7e1;
   --color-cyan-deep: #0b6f9d;
-  --color-cyan-tint: #e8f6fc;
+  --color-cyan-tint: #e2f1f6;
   --color-ink: #111317;
   --color-ink-soft: #262b33;
-  --color-canvas: #f4f6f8;
+  --color-canvas: #f2ebe0;
   --font-display: "Barlow Condensed", "Impact", sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;

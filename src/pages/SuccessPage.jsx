@@ -98,7 +98,7 @@ export function SuccessPage() {
 
   if (!latestOrder) {
     return (
-      <section className="mx-auto flex max-w-lg flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-white px-6 py-20 text-center">
+      <section className="mx-auto flex max-w-lg flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-[#fbf7f0] px-6 py-20 text-center">
         <div className="flex h-16 w-16 items-center justify-center border-2 border-[#111317] bg-[#1ea7e1] text-[#111317]">
           <ShoppingBag className="h-8 w-8" aria-hidden="true" />
         </div>
@@ -156,7 +156,7 @@ export function SuccessPage() {
   return (
     <section aria-labelledby="success-heading" className="mx-auto max-w-3xl space-y-6">
       {/* Animated receipt hero */}
-      <div className="overflow-hidden border-2 border-[#111317] bg-white shadow-[6px_6px_0px_#1ea7e1]">
+      <div className="overflow-hidden border-2 border-[#111317] bg-[#fbf7f0] shadow-[6px_6px_0px_#1ea7e1]">
         <div className="stripe-cyan h-2 w-full" aria-hidden="true" />
         <div className="px-6 py-8 text-center sm:px-10 sm:py-10">
           <div className="relative mx-auto flex h-20 w-20 items-center justify-center">
@@ -199,7 +199,7 @@ export function SuccessPage() {
           </p>
 
           {/* Order ID ticket pill */}
-          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 border-2 border-dashed border-[#111317] bg-[#f4f6f8] px-4 py-2">
+          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 border-2 border-dashed border-[#111317] bg-[#f2ebe0] px-4 py-2">
             <span className="font-mono text-[11px] font-bold uppercase text-neutral-600">
               Order ID:
             </span>
@@ -208,7 +208,7 @@ export function SuccessPage() {
               type="button"
               onClick={handleCopyOrderId}
               aria-label={`Copy order ID ${latestOrder.id}`}
-              className="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border border-[#111317] bg-white px-2.5 text-xs font-bold text-[#111317] hover:bg-[#1ea7e1]"
+              className="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border border-[#111317] bg-[#fbf7f0] px-2.5 text-xs font-bold text-[#111317] hover:bg-[#1ea7e1]"
             >
               {copiedId ? (
                 <>
@@ -226,7 +226,7 @@ export function SuccessPage() {
 
           {/* Metadata grid */}
           <dl className="mt-6 grid grid-cols-1 gap-3 border-t-2 border-[#111317] pt-6 text-left sm:grid-cols-2 lg:grid-cols-4">
-            <div className="border border-neutral-200 bg-[#f4f6f8] p-3.5">
+            <div className="border border-neutral-200 bg-[#f2ebe0] p-3.5">
               <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                 {isCod ? 'Due on delivery' : 'Amount paid'}
               </dt>
@@ -235,7 +235,7 @@ export function SuccessPage() {
               </dd>
             </div>
 
-            <div className="border border-neutral-200 bg-[#f4f6f8] p-3.5">
+            <div className="border border-neutral-200 bg-[#f2ebe0] p-3.5">
               <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                 Payment method
               </dt>
@@ -244,7 +244,7 @@ export function SuccessPage() {
               </dd>
             </div>
 
-            <div className="border border-neutral-200 bg-[#f4f6f8] p-3.5">
+            <div className="border border-neutral-200 bg-[#f2ebe0] p-3.5">
               <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                 Date &amp; time
               </dt>
@@ -253,7 +253,7 @@ export function SuccessPage() {
               </dd>
             </div>
 
-            <div className="border-2 border-[#111317] bg-[#e8f6fc] p-3.5">
+            <div className="border-2 border-[#111317] bg-[#e2f1f6] p-3.5">
               <dt className="flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0b6f9d]">
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 Est. delivery
@@ -277,7 +277,7 @@ export function SuccessPage() {
       {/* Items summary + Delivery address + Breakdown */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_320px] lg:items-start">
         <div className="space-y-5">
-          <div className="border-2 border-[#111317] bg-white p-5">
+          <div className="border-2 border-[#111317] bg-[#fbf7f0] p-5">
             <h2
               className="flex items-center gap-2 text-xl font-black uppercase tracking-wide text-[#111317]"
               style={{ fontFamily: 'var(--font-display)' }}
@@ -293,7 +293,7 @@ export function SuccessPage() {
                   <img
                     src={item.image}
                     alt={`${item.brand} ${item.name}`}
-                    className="h-16 w-14 shrink-0 border border-[#111317] bg-neutral-100 object-cover"
+                    className="h-16 w-14 shrink-0 border border-[#111317] bg-[#e8e0d2] object-cover"
                   />
                   <div className="min-w-0 flex-1">
                     <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0b6f9d]">
@@ -313,7 +313,7 @@ export function SuccessPage() {
           </div>
 
           {latestOrder.address && (
-            <div className="border-2 border-[#111317] bg-white p-5 text-sm">
+            <div className="border-2 border-[#111317] bg-[#fbf7f0] p-5 text-sm">
               <h2
                 className="flex items-center gap-2 text-xl font-black uppercase tracking-wide text-[#111317]"
                 style={{ fontFamily: 'var(--font-display)' }}
@@ -352,7 +352,7 @@ export function SuccessPage() {
           <button
             type="button"
             onClick={handleDownloadReceipt}
-            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#111317] bg-white px-5 text-xs font-bold uppercase tracking-wider text-[#111317] transition-colors hover:bg-[#e8f6fc]"
+            className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#111317] bg-[#fbf7f0] px-5 text-xs font-bold uppercase tracking-wider text-[#111317] transition-colors hover:bg-[#e2f1f6]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download receipt

@@ -14,7 +14,7 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-[#111317] bg-white">
+    <header className="sticky top-0 z-30 border-b-2 border-[#111317] bg-[#fbf7f0]">
       <div className="h-1 w-full bg-[#1ea7e1]" aria-hidden="true" />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
@@ -41,7 +41,7 @@ export function Header() {
                 `inline-flex min-h-10 items-center rounded-full px-4 text-xs font-bold uppercase tracking-wider transition-colors ${
                   isActive
                     ? 'bg-[#1ea7e1] text-[#111317] ring-2 ring-[#111317]'
-                    : 'text-[#111317] hover:bg-[#e8f6fc]'
+                    : 'text-[#111317] hover:bg-[#e2f1f6]'
                 }`
               }
             >
@@ -71,7 +71,7 @@ export function Header() {
       {/* Compact mobile navigation row (fits cleanly at 360px) */}
       <nav
         aria-label="Mobile navigation"
-        className="flex items-center justify-around gap-1 border-t border-neutral-200 bg-[#f4f6f8] px-2 py-1.5 sm:hidden"
+        className="flex items-center justify-around gap-1 border-t border-neutral-200 bg-[#f2ebe0] px-2 py-1.5 sm:hidden"
       >
         {navItems.map((item) => (
           <NavLink
@@ -82,7 +82,7 @@ export function Header() {
               `inline-flex min-h-8 items-center rounded-full px-3 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors ${
                 isActive
                   ? 'bg-[#111317] text-[#1ea7e1]'
-                  : 'text-[#111317] hover:bg-white'
+                  : 'text-[#111317] hover:bg-[#fbf7f0]'
               }`
             }
           >

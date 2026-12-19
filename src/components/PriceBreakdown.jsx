@@ -14,7 +14,7 @@ export function PriceBreakdown({ totals, appliedCoupon = null, title = 'Price de
   } = totals;
 
   return (
-    <div className="border-2 border-[#111317] bg-white p-5">
+    <div className="border-2 border-[#111317] bg-[#fbf7f0] p-5">
       <div className="flex items-baseline justify-between border-b border-neutral-200 pb-3">
         <h2
           className="text-xl font-black uppercase tracking-wide text-[#111317]"
@@ -79,7 +79,7 @@ export function PriceBreakdown({ totals, appliedCoupon = null, title = 'Price de
       </dl>
 
       {totalSavings > 0 && (
-        <div className="mt-4 flex items-start gap-2 bg-[#e8f6fc] px-3.5 py-2.5 text-xs font-bold text-[#111317]">
+        <div className="mt-4 flex items-start gap-2 bg-[#e2f1f6] px-3.5 py-2.5 text-xs font-bold text-[#111317]">
           <Tag className="mt-0.5 h-4 w-4 shrink-0 text-[#0b6f9d]" aria-hidden="true" />
           <span>
             You&apos;re saving {formatINR(totalSavings)} on this order

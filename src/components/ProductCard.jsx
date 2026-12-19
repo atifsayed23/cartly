@@ -24,11 +24,11 @@ export function ProductCard({ product, onAddToBag }) {
   }
 
   return (
-    <article className="group flex flex-col border-2 border-[#111317] bg-white transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#1ea7e1]">
+    <article className="group flex flex-col border-2 border-[#111317] bg-[#fbf7f0] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#1ea7e1]">
       <Link
         to={`/product/${product.id}`}
         aria-label={`View details for ${product.brand} ${product.name}`}
-        className="relative block aspect-square w-full overflow-hidden border-b-2 border-[#111317] bg-neutral-100"
+        className="relative block aspect-square w-full overflow-hidden border-b-2 border-[#111317] bg-[#e8e0d2]"
       >
         <img
           src={product.image}
@@ -106,7 +106,7 @@ export function ProductCard({ product, onAddToBag }) {
                   className={`min-h-8 cursor-pointer border px-2.5 text-xs font-semibold transition-colors ${
                     isSelected
                       ? 'border-[#111317] bg-[#1ea7e1] text-[#111317]'
-                      : 'border-neutral-300 bg-white text-[#111317] hover:border-[#111317]'
+                      : 'border-neutral-300 bg-[#fbf7f0] text-[#111317] hover:border-[#111317]'
                   }`}
                 >
                   {variant}

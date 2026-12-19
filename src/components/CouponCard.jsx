@@ -49,9 +49,9 @@ export function CouponCard({
     <article
       className={`flex flex-col border-2 transition-all ${
         isApplied
-          ? 'border-[#111317] bg-[#e8f6fc] shadow-[4px_4px_0px_#1ea7e1]'
+          ? 'border-[#111317] bg-[#e2f1f6] shadow-[4px_4px_0px_#1ea7e1]'
           : isAvailable
-            ? 'border-[#111317] bg-white hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111317]'
+            ? 'border-[#111317] bg-[#fbf7f0] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111317]'
             : 'border-neutral-300 bg-neutral-100/90'
       }`}
     >
@@ -73,7 +73,7 @@ export function CouponCard({
             <span
               className={`inline-flex items-center border-2 border-dashed px-3 py-1 font-mono text-sm font-bold tracking-wider ${
                 isAvailable
-                  ? 'border-[#111317] bg-[#f4f6f8] text-[#111317]'
+                  ? 'border-[#111317] bg-[#f2ebe0] text-[#111317]'
                   : 'border-neutral-400 bg-white/60 text-neutral-500'
               }`}
             >
@@ -84,7 +84,7 @@ export function CouponCard({
               type="button"
               onClick={handleCopy}
               aria-label={`Copy coupon code ${coupon.code}`}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-neutral-300 bg-white px-3 text-xs font-semibold text-[#111317] hover:border-[#111317]"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-neutral-300 bg-[#fbf7f0] px-3 text-xs font-semibold text-[#111317] hover:border-[#111317]"
             >
               {copied ? (
                 <>
@@ -120,7 +120,7 @@ export function CouponCard({
                 type="button"
                 onClick={onRemove}
                 aria-label={`Remove applied coupon ${coupon.code}`}
-                className="inline-flex min-h-10 cursor-pointer items-center rounded-full border-2 border-[#111317] bg-white px-4 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#111317] hover:text-white"
+                className="inline-flex min-h-10 cursor-pointer items-center rounded-full border-2 border-[#111317] bg-[#fbf7f0] px-4 text-xs font-bold uppercase tracking-wider text-[#111317] hover:bg-[#111317] hover:text-white"
               >
                 Remove
               </button>
@@ -184,7 +184,7 @@ export function CouponCard({
         </div>
 
         {!isAvailable && validation?.message && (
-          <p className="mt-3 border-l-4 border-[#1ea7e1] bg-white px-3 py-2 text-xs font-bold text-[#111317]">
+          <p className="mt-3 border-l-4 border-[#1ea7e1] bg-[#fbf7f0] px-3 py-2 text-xs font-bold text-[#111317]">
             {validation.message}
           </p>
         )}

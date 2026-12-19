@@ -146,7 +146,7 @@ export function ProductListingPage() {
 
         {/* Scrolling editorial ticker tape */}
         <div
-          className="overflow-hidden border-t-2 border-[#111317] bg-white py-2 text-[#111317]"
+          className="overflow-hidden border-t-2 border-[#111317] bg-[#fbf7f0] py-2 text-[#111317]"
           aria-hidden="true"
         >
           <div className="ticker-track">
@@ -164,7 +164,7 @@ export function ProductListingPage() {
       </div>
 
       {/* Controls: Search, Category filter, Sort */}
-      <div className="space-y-4 border-2 border-[#111317] bg-white p-4">
+      <div className="space-y-4 border-2 border-[#111317] bg-[#fbf7f0] p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <label htmlFor="product-search" className="sr-only">
@@ -180,14 +180,14 @@ export function ProductListingPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by product, brand, or category…"
-              className="min-h-11 w-full border border-neutral-300 bg-white pr-10 pl-10 text-sm text-[#111317] placeholder:text-neutral-500 hover:border-[#111317]"
+              className="min-h-11 w-full border border-neutral-300 bg-[#fbf7f0] pr-10 pl-10 text-sm text-[#111317] placeholder:text-neutral-500 hover:border-[#111317]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center text-neutral-500 hover:bg-neutral-100 hover:text-[#111317]"
+                className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center text-neutral-500 hover:bg-[#e8e0d2] hover:text-[#111317]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -203,7 +203,7 @@ export function ProductListingPage() {
               id="product-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="min-h-11 w-full cursor-pointer border border-neutral-300 bg-white px-3 text-sm font-semibold text-[#111317] hover:border-[#111317] sm:w-52"
+              className="min-h-11 w-full cursor-pointer border border-neutral-300 bg-[#fbf7f0] px-3 text-sm font-semibold text-[#111317] hover:border-[#111317] sm:w-52"
             >
               {SORT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -230,7 +230,7 @@ export function ProductListingPage() {
                 className={`min-h-10 cursor-pointer rounded-full border-2 px-4 text-xs font-bold uppercase tracking-wider transition-colors ${
                   isSelected
                     ? 'border-[#111317] bg-[#1ea7e1] text-[#111317]'
-                    : 'border-neutral-300 bg-white text-[#111317] hover:border-[#111317]'
+                    : 'border-neutral-300 bg-[#fbf7f0] text-[#111317] hover:border-[#111317]'
                 }`}
               >
                 {category}
@@ -266,7 +266,7 @@ export function ProductListingPage() {
           ))}
         </div>
       ) : filteredProducts.length === 0 ? (
-        <div className="flex flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-white px-6 py-16 text-center">
+        <div className="flex flex-col items-center justify-center border-2 border-dashed border-[#111317] bg-[#fbf7f0] px-6 py-16 text-center">
           <Search className="h-10 w-10 text-[#1ea7e1]" aria-hidden="true" />
           <h2
             className="mt-4 text-3xl font-black uppercase tracking-tight text-[#111317]"
