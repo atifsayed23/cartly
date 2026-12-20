@@ -118,6 +118,7 @@ function ProductDetailContent({ product }) {
   const discountPercent = getDiscountPercent(product.mrp, product.price);
   const activeVisual = getVariantVisual(product.id, selectedVariant);
   const displayImage = getVariantImage(product.id, selectedVariant, product.image);
+  const hasColorVariants = product.variantLabel !== 'Size' && Boolean(activeVisual);
   const highlights = HIGHLIGHTS_BY_PRODUCT[product.id] ?? [];
   const reviews = REVIEWS_BY_PRODUCT[product.id] ?? [];
   const sizeChart = SIZE_CHARTS[product.category];
@@ -191,24 +192,45 @@ function ProductDetailContent({ product }) {
         {/* Left: Product image + trust badges */}
         <div className="space-y-4 lg:sticky lg:top-24">
           <div className="relative aspect-square w-full overflow-hidden border-2 border-[#111317] bg-[#fbf7f0] shadow-[6px_6px_0px_#1ea7e1]">
-            <img
-              ref={imgRef}
-              src={displayImage}
-              alt={`${product.brand} ${product.name} in ${selectedVariant}`}
-              className="h-full w-full object-cover"
-            />
+            {hasColorVariants ? (
+              <div ref={imgRef} className="relative h-full w-full">
+                {product.variants.map((variant) => {
+                  const isCurrent = variant === selectedVariant;
+                  const src = getVariantImage(product.id, variant, product.image);
+                  return (
+                    <img
+                      key={variant}
+                      src={src}
+                      alt={isCurrent ? `${product.brand} ${product.name} in ${variant}` : ''}
+                      aria-hidden={!isCurrent}
+                      decoding="async"
+                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${
+                        isCurrent ? 'z-[1] opacity-100' : 'pointer-events-none z-0 opacity-0'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            ) : (
+              <img
+                ref={imgRef}
+                src={displayImage}
+                alt={`${product.brand} ${product.name} in ${selectedVariant}`}
+                className="h-full w-full object-cover"
+              />
+            )}
             {product.badge && (
-              <span className="absolute top-3 left-3 bg-[#111317] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+              <span className="absolute top-3 left-3 z-[2] bg-[#111317] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
                 {product.badge}
               </span>
             )}
             {discountPercent > 0 && (
-              <span className="absolute right-0 bottom-0 bg-[#1ea7e1] px-3.5 py-1.5 font-mono text-sm font-bold text-[#111317]">
+              <span className="absolute right-0 bottom-0 z-[2] bg-[#1ea7e1] px-3.5 py-1.5 font-mono text-sm font-bold text-[#111317]">
                 −{discountPercent}% OFF
               </span>
             )}
             {activeVisual && (
-              <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 border-2 border-[#111317] bg-[#fbf7f0]/95 px-2.5 py-1 font-mono text-xs font-bold text-[#111317]">
+              <span className="absolute bottom-3 left-3 z-[2] inline-flex items-center gap-2 border-2 border-[#111317] bg-[#fbf7f0]/95 px-2.5 py-1 font-mono text-xs font-bold text-[#111317]">
                 <span
                   className="h-3 w-3 rounded-full border border-[#111317]/60"
                   style={{ backgroundColor: activeVisual.swatch }}

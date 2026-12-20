@@ -18,6 +18,7 @@ export function ProductCard({ product, onAddToBag }) {
   const discountPercent = getDiscountPercent(product.mrp, product.price);
   const activeVisual = getVariantVisual(product.id, selectedVariant);
   const displayImage = getVariantImage(product.id, selectedVariant, product.image);
+  const hasColorVariants = product.variantLabel !== 'Size' && Boolean(activeVisual);
 
   useEffect(() => {
     return () => {
@@ -48,25 +49,46 @@ export function ProductCard({ product, onAddToBag }) {
         aria-label={`View details for ${product.brand} ${product.name}`}
         className="relative block aspect-square w-full overflow-hidden border-b-2 border-[#111317] bg-[#e8e0d2]"
       >
-        <img
-          ref={imgRef}
-          src={displayImage}
-          alt={`${product.brand} ${product.name} in ${selectedVariant}`}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-        />
+        {hasColorVariants ? (
+          <div ref={imgRef} className="relative h-full w-full">
+            {product.variants.map((variant) => {
+              const isCurrent = variant === selectedVariant;
+              const src = getVariantImage(product.id, variant, product.image);
+              return (
+                <img
+                  key={variant}
+                  src={src}
+                  alt={isCurrent ? `${product.brand} ${product.name} in ${variant}` : ''}
+                  aria-hidden={!isCurrent}
+                  decoding="async"
+                  className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-200 group-hover:scale-105 ${
+                    isCurrent ? 'z-[1] opacity-100' : 'pointer-events-none z-0 opacity-0'
+                  }`}
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <img
+            ref={imgRef}
+            src={displayImage}
+            alt={`${product.brand} ${product.name} in ${selectedVariant}`}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        )}
         {product.badge && (
-          <span className="absolute top-2.5 left-2.5 bg-[#111317] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+          <span className="absolute top-2.5 left-2.5 z-[2] bg-[#111317] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
             {product.badge}
           </span>
         )}
         {discountPercent > 0 && (
-          <span className="absolute right-0 bottom-0 bg-[#1ea7e1] px-2.5 py-1 font-mono text-xs font-bold text-[#111317]">
+          <span className="absolute right-0 bottom-0 z-[2] bg-[#1ea7e1] px-2.5 py-1 font-mono text-xs font-bold text-[#111317]">
             −{discountPercent}%
           </span>
         )}
         {activeVisual && (
-          <span className="absolute bottom-2 left-2 inline-flex items-center gap-1.5 border border-[#111317] bg-[#fbf7f0]/95 px-2 py-0.5 font-mono text-[10px] font-bold text-[#111317]">
+          <span className="absolute bottom-2 left-2 z-[2] inline-flex items-center gap-1.5 border border-[#111317] bg-[#fbf7f0]/95 px-2 py-0.5 font-mono text-[10px] font-bold text-[#111317]">
             <span
               className="h-2.5 w-2.5 rounded-full border border-[#111317]/60"
               style={{ backgroundColor: activeVisual.swatch }}
