@@ -3,7 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { flyImageToBag } from '../utils/flyToBag.js';
 import { formatINR, getDiscountPercent } from '../utils/pricing.js';
-import { getVariantImage, getVariantVisual } from '../utils/variantVisuals.js';
+import {
+  getVariantImage,
+  getVariantVisual,
+  preloadProductVariants,
+} from '../utils/variantVisuals.js';
 
 export function ProductCard({ product, onAddToBag }) {
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
@@ -34,7 +38,11 @@ export function ProductCard({ product, onAddToBag }) {
   }
 
   return (
-    <article className="group flex flex-col border-2 border-[#111317] bg-[#fbf7f0] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#1ea7e1]">
+    <article
+      onMouseEnter={() => preloadProductVariants(product.id)}
+      onFocus={() => preloadProductVariants(product.id)}
+      className="group flex flex-col border-2 border-[#111317] bg-[#fbf7f0] transition-all duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#1ea7e1]"
+    >
       <Link
         to={`/product/${product.id}`}
         aria-label={`View details for ${product.brand} ${product.name}`}

@@ -25,7 +25,11 @@ import { PRODUCTS } from '../data/products.js';
 import { getEstimatedDeliveryDate } from '../utils/bagHelpers.js';
 import { flyImageToBag } from '../utils/flyToBag.js';
 import { formatINR, FREE_DELIVERY_THRESHOLD, getDiscountPercent } from '../utils/pricing.js';
-import { getVariantImage, getVariantVisual } from '../utils/variantVisuals.js';
+import {
+  getVariantImage,
+  getVariantVisual,
+  preloadProductVariants,
+} from '../utils/variantVisuals.js';
 
 function formatDeliveryDate(isoString) {
   const date = new Date(isoString);
@@ -79,6 +83,7 @@ function ProductDetailContent({ product }) {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
+    if (product?.id) preloadProductVariants(product.id);
   }, [product?.id]);
 
   useEffect(() => {
